@@ -50,6 +50,12 @@ PAINTINGS = {
     "backdrop-antarctica": "the ice of the South Pole, with an igloo and a fire (map 'antarctica')",
     "catch-julian-antarctica": "Julian and Dirk on the snow",
     "catch-guest-antarctica":  "James and Boaz on the snow",
+    # ...and James & Boaz when Boaz holds the rod (December 2026):
+    "catch-guest-boaz-lake":       "Boaz with the rod, James beside him, on the jetty",
+    "catch-guest-boaz-sea":        "Boaz with the rod, James beside him, on the stone quay",
+    "catch-guest-boaz-france":     "Boaz with the rod, James beside him, on the pontoon",
+    "catch-guest-boaz-greece":     "Boaz with the rod, James beside him, on the rocks",
+    "catch-guest-boaz-antarctica": "Boaz with the rod, James beside him, on the snow",
     "backdrop-ocean":  "the big ocean, from the back deck of a big-game boat (map 'ocean')",
     # Its other boats (src/data/boats.js), made by scripts/make_boats.py:
     "backdrop-ocean-vissersboot":  "the big ocean, from a white fishing boat",

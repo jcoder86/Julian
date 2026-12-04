@@ -255,5 +255,142 @@
     "oy": -462
    }
   }
+ },
+ "boazrod": {
+  "bodyHeight": 371,
+  "poses": {
+   "ready": {
+    "file": "char_boazrod_ready.png",
+    "w": 449,
+    "h": 394,
+    "ox": -6,
+    "oy": -375,
+    "tip": [
+     441,
+     -374
+    ]
+   },
+   "castback": {
+    "file": "char_boazrod_castback.png",
+    "w": 345,
+    "h": 394,
+    "ox": -109,
+    "oy": -375,
+    "tip": [
+     -107,
+     -374
+    ]
+   },
+   "castfwd": {
+    "file": "char_boazrod_castfwd.png",
+    "w": 532,
+    "h": 367,
+    "ox": -5,
+    "oy": -348,
+    "tip": [
+     525,
+     -270
+    ]
+   },
+   "wait": {
+    "file": "char_boazrod_wait.png",
+    "w": 448,
+    "h": 394,
+    "ox": -6,
+    "oy": -376,
+    "tip": [
+     440,
+     -374
+    ]
+   },
+   "wait2": {
+    "file": "char_boazrod_wait2.png",
+    "w": 448,
+    "h": 394,
+    "ox": -6,
+    "oy": -376,
+    "tip": [
+     440,
+     -375
+    ]
+   },
+   "bite": {
+    "file": "char_boazrod_bite.png",
+    "w": 433,
+    "h": 406,
+    "ox": -42,
+    "oy": -388,
+    "tip": [
+     389,
+     -352
+    ]
+   },
+   "reel": {
+    "file": "char_boazrod_reel.png",
+    "w": 545,
+    "h": 388,
+    "ox": -69,
+    "oy": -369,
+    "tip": [
+     474,
+     -328
+    ]
+   },
+   "reel2": {
+    "file": "char_boazrod_reel2.png",
+    "w": 519,
+    "h": 357,
+    "ox": -6,
+    "oy": -331,
+    "tip": [
+     511,
+     -185
+    ]
+   },
+   "cheer": {
+    "file": "char_boazrod_cheer.png",
+    "w": 248,
+    "h": 412,
+    "ox": -13,
+    "oy": -394,
+    "tip": [
+     157,
+     -393
+    ]
+   }
+  }
+ },
+ "jamesbuddy": {
+  "bodyHeight": 586,
+  "poses": {
+   "watch": {
+    "file": "char_jamesbuddy_watch.png",
+    "w": 266,
+    "h": 586,
+    "ox": -96,
+    "oy": -585
+   },
+   "look": {
+    "file": "char_jamesbuddy_look.png",
+    "w": 183,
+    "h": 635,
+    "ox": -79,
+    "oy": -634
+   },
+   "point": {
+    "file": "char_jamesbuddy_point.png",
+    "w": 318,
+    "h": 638,
+    "ox": -88,
+    "oy": -637
+   },
+   "cheer": {
+    "file": "char_jamesbuddy_cheer.png",
+    "w": 367,
+    "h": 611,
+    "ox": -158,
+    "oy": -610
+   }
+  }
  }
 }

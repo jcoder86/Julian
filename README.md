@@ -409,6 +409,19 @@ catches are its own -- plus the two figures on the jetty: the boy with the
 rod and his buddy. (The second team's profile id is `guest`: that is what
 the button was called when James started saving his catches under it.)
 
+In **James & Boaz** either boy can hold the rod (`lineups` in
+`src/data/teams.js`). A fifth round button under the other four, only for
+that team, shows the face of the one who fishes now; a tap while the rig
+hangs ready and the other takes over -- the two cross-fade -- and it shakes
+"no" in the middle of a cast or a fight. The choice is remembered
+(`SaveSystem` `angler`, a new key: an older save fishes with James as
+before). It is one team and one catch book; only the figures change: Boaz
+with the rod on his red tackle box (`char-boazrod-*`, the same nine poses
+as the other boys) and James standing beside him (`char-jamesbuddy-*`, the
+same four poses as Boaz beside James), the catch screens with Boaz proudly
+holding the rod (`catch-guest-boaz-<map>`), and at the weighing station the
+one who caught it stands by the fish.
+
 Below them, grey and smaller, is **Gast**: the visitor, for trying the game
 or testing something. A visitor plays with Julian and Dirk's figures, and
 nothing he catches is kept: his profile (`visitor`) lives in memory only,
@@ -417,7 +430,8 @@ is empty at every start and never reaches the browser's storage
 
 The boys are not animated film but **poses**: nine paintings each of the
 boy with the rod (ready, wind-up, cast, two ways of waiting, bite, two of
-reeling, cheering) and four of Boaz. `src/systems/Crew.js` picks the pose
+reeling, cheering) and four of the buddy who stands beside him (Boaz, or
+James when Boaz fishes). `src/systems/Crew.js` picks the pose
 that fits what is happening, cross-fades, adds breathing and a hop of joy,
 and reports where the rod's tip is -- the fishing line is tied to it.
 Dirk the dog *is* film: a loop of frames.

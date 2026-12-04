@@ -11,7 +11,7 @@ import { SaveSystem } from '../systems/SaveSystem.js';
 import { weightedPick, fishTextureKey, FISH_BY_ID } from '../data/fish.js';
 import { BAITS_BY_ID, baitOnMap, baitSimpleTextureKey, isLure, isTroll, smallestCatchOn } from '../data/baits.js';
 import { getMap } from '../data/maps.js';
-import { getTeam } from '../data/teams.js';
+import { getTeam, lineupIds, lineupOf } from '../data/teams.js';
 import { DEFAULT_FLOAT_ID, floatFullTextureKey, floatTipTextureKey } from '../data/floats.js';
 import { getBoat, boatTextureKey, boatImage, boatVideo, boatIconKey, boatBadgeKey } from '../data/boats.js';
 import { TEX } from './BootScene.js';
@@ -181,7 +181,9 @@ const VIEW_ALIGN_X = 0.3;
 const HUD_ICON_SIZE   = 110;
 const HUD_ICON_MARGIN = 14;
 const HUD_ICON_STEP   = HUD_ICON_SIZE + HUD_ICON_MARGIN;
-const HUD_ICON_COUNT  = 4;
+const HUD_ICON_COUNT  = 4;     // (five for a team in which either boy fishes)
+// The boys swapping places (James & Boaz): a cross-fade this long (ms).
+const SWAP_FADE_MS = 380;
 
 // Reel widget (bottom-right): distance of its centre from the screen
 // corner, and the radius its pulsing glow can reach.
@@ -1116,8 +1118,47 @@ export class FishingScene extends Phaser.Scene {
     // Who is playing follows from the save profile chosen on the title
     // screen. The crew owns the figures; the scene only needs to know
     // where the rod ends.
-    this.crew = new Crew(this, getTeam(SaveSystem.getProfile()), this._seat());
+    // (In James & Boaz either boy may hold the rod: SaveSystem.currentTeam.)
+    this.crew = new Crew(this, SaveSystem.currentTeam(), this._seat());
     this.rodTip = this.crew.tip;
+  }
+
+  /**
+   * The other boy takes the rod (a team where either can: James & Boaz).
+   * Only while the rig hangs ready -- not halfway through a cast or a
+   * fight. They swap with a soft cross-fade; the catch book is one.
+   */
+  _switchAngler() {
+    const team = getTeam(SaveSystem.getProfile());
+    const ids = lineupIds(team);
+    if (ids.length < 2) return;
+    const button = this.hudIcons && this.hudIcons.angler;
+    if (this.state !== STATE.READY || this._swapping) {
+      // Not now: the button shakes its head.
+      if (button) {
+        this.tweens.killTweensOf(button.container);
+        button.container.setAngle(0);
+        this.tweens.add({ targets: button.container, angle: { from: -9, to: 9 }, duration: 70, yoyo: true,
+                          repeat: 2, onComplete: () => button.container.setAngle(0) });
+      }
+      return;
+    }
+    const now = SaveSystem.currentTeam().lineup;
+    SaveSystem.setAngler(ids[(ids.indexOf(now) + 1) % ids.length]);
+    const old = this.crew;
+    old._clearTimers();
+    this._swapping = true;
+    this._buildCharacters();
+    this.crew.fade(0, 1, SWAP_FADE_MS);
+    old.fade(1, 0, SWAP_FADE_MS, () => {
+      old.destroy();
+      this._swapping = false;
+    });
+    if (button) {
+      this.tweens.add({ targets: button.container, scale: { from: button.container.scale * 0.85, to: button.container.scale },
+                        duration: 220, ease: 'Back.easeOut' });
+    }
+    this._refreshHud();
   }
 
   /** Where the angler sits: the map's seat, or the boat's own (data/boats.js). */
@@ -1290,9 +1331,21 @@ export class FishingScene extends Phaser.Scene {
       slot:  3,
       onTap: () => this._leaveToMapSelect(),
     });
+    // James & Boaz: whoever holds the rod, his face -- tap and the other
+    // takes it.
+    const team = getTeam(SaveSystem.getProfile());
+    if (lineupIds(team).length > 1) {
+      const face = `angler-${SaveSystem.currentTeam().face}`;
+      this.hudIcons.angler = this._buildHudIcon({
+        key:   this.textures.exists(face) ? face : TEX.ICON_FISH,
+        slot:  4,
+        onTap: () => this._switchAngler(),
+      });
+    }
 
     // Initial render of the inner overlays.
     this._refreshHud();
+    if (this.layout) this._layoutHud(this.layout);
 
     // Refresh when waking from a sub-scene -- selection or collection may
     // have updated the selected bait/float or last caught fish.
@@ -1346,7 +1399,8 @@ export class FishingScene extends Phaser.Scene {
   _layoutHud(layout) {
     if (!this.hudIcons || !layout) return;
     const safe = layout.safe;
-    const stackHeight = HUD_ICON_COUNT * HUD_ICON_STEP + HUD_ICON_MARGIN;
+    const count = Math.max(HUD_ICON_COUNT, Object.keys(this.hudIcons).length);
+    const stackHeight = count * HUD_ICON_STEP + HUD_ICON_MARGIN;
     const k = Math.min(1, safe.height / stackHeight);
     const x = safe.right - (HUD_ICON_MARGIN + HUD_ICON_SIZE / 2) * k;
     const y0 = safe.top + (HUD_ICON_MARGIN + HUD_ICON_SIZE / 2) * k;
@@ -1391,6 +1445,15 @@ export class FishingScene extends Phaser.Scene {
   _refreshHud() {
     if (!this.hudIcons) return;
     const INNER_RATIO = 0.65;
+
+    // --- Who holds the rod (James & Boaz): his face is the button ---
+    if (this.hudIcons.angler) {
+      const face = `angler-${SaveSystem.currentTeam().face}`;
+      if (this.textures.exists(face)) {
+        const bg = this.hudIcons.angler.container.list[0];
+        bg.setTexture(face).setDisplaySize(this.hudIcons.angler.sizePx, this.hudIcons.angler.sizePx);
+      }
+    }
 
     // --- Fish icon: last caught fish ---
     const fish = this.hudIcons.fish;

@@ -1645,3 +1645,64 @@ about 3:2.
 """
 JOBS["bait-groteaasvis"] = dict(out="assets/raw/bait-groteaasvis.png",
                                 refs=["assets/raw/baits-ocean.png"], brief=BIG_BAIT_FISH)
+
+# ---------------------------------------------------------------------------
+# December 2026: Boaz fishes too. In the team James & Boaz either boy can
+# hold the rod (a button in the game swaps them): so a set of Boaz WITH the
+# rod, sitting on a tackle box of his own -- the same nine poses as the
+# others -- and of James beside him, STANDING, as Boaz stood beside James.
+# And the catch screens with Boaz as the proud one.
+# ---------------------------------------------------------------------------
+
+BOAZ_LOOK = ("a 4-year-old boy with light brown, tousled, slightly wavy hair, blue eyes, "
+             "rosy cheeks and a huge laugh, wearing a blue sweatshirt with a small "
+             "colourful print, grey-blue jeans and red rubber boots")
+BOAZ_SEAT = "a small bright RED tackle box with a yellow lid and a fish sticker on its side"
+BOAZ_GAME = ("The reference image of the standing boy shows him as he already is in the "
+             "game: keep his face, hair and clothes exactly the same.")
+
+for _pose, _text in BOY_POSES.items():
+    _first = _pose == "ready"
+    JOBS[f"char-boazrod-{_pose}"] = dict(
+        out=f"assets/raw/char-boazrod-{_pose}.png",
+        refs=[STYLE_REF] + BOAZ_PHOTOS + ["assets/raw/char-boaz-look.png"]
+             + ([] if _first else ["assets/raw/char-boazrod-ready.png"]),
+        brief=BOY.format(look=BOAZ_LOOK, seat=BOAZ_SEAT, pose=_text,
+                         same=BOAZ_GAME if _first else BOAZ_GAME + " " + SAME),
+    )
+
+JAMES_PHOTOS = BOYS["james"]["photos"]
+JAMES_BUDDY = CHAR_STYLE + """
+WHO: """ + BOYS["james"]["look"] + """. The PHOTOS show the real boy: give
+the character HIS face, HIS hair and HIS expression, so that his parents
+recognise him at once. The reference image of the standing boy shows him as
+he already is in the game: keep his face, hair and clothes exactly the same.
+{same}
+POSE: {pose}
+
+FRAMING: he STANDS, seen from the side-front (three-quarter view), his body
+turned to the right. Full body, complete from head to boots, filling most
+of the image's height; nothing is cropped. He holds nothing: no rod. He is
+alone: no dog, no other people.
+""" + GREEN
+
+for _pose, _text in BOAZ_POSES.items():
+    _first = _pose == "watch"
+    JOBS[f"char-jamesbuddy-{_pose}"] = dict(
+        out=f"assets/raw/char-jamesbuddy-{_pose}.png",
+        refs=[STYLE_REF] + JAMES_PHOTOS + ["assets/raw/char-james-stand.png"]
+             + ([] if _first else ["assets/raw/char-jamesbuddy-watch.png"]),
+        brief=JAMES_BUDDY.format(pose=_text, same="" if _first else
+                                 "The LAST reference image is this same boy in this same set: "
+                                 "keep him exactly the same -- face, hair, clothes, his size in "
+                                 "the image -- and change only the pose."),
+    )
+
+CATCH_WHO_BOAZ = ("Boaz sits in front, proudly holding a fishing rod upright, and James sits "
+                  "right beside him, an arm around his shoulders -- James clearly the taller")
+for _map, (_ground, _layout) in CATCH_GROUND.items():
+    JOBS[f"catch-guest-boaz-{_map}"] = dict(
+        out=f"assets/raw/catch-guest-boaz-{_map}.png",
+        refs=[_layout, "assets/raw/char-boazrod-ready.png", "assets/raw/char-james-ready.png"],
+        brief=CATCH_SCREEN.format(ground=_ground, who=CATCH_WHO_BOAZ, cast=who_is_who("boaz", "james")),
+    )

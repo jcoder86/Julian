@@ -35,6 +35,24 @@ export const TEAMS = [
     angler: { who: 'james', height: 262 },
     buddy: { who: 'boaz', height: 196, dx: -68, dy: 6 },
     trophy: [{ who: 'james', cm: 120 }, { who: 'boaz', cm: 104 }],
+    // Either boy can hold the rod (December 2026): a button in the game
+    // swaps them (SaveSystem remembers who, `angler`). They share one catch
+    // book -- it is one team, one save. `lineups`: who fishes, and what
+    // changes then; the first is the team as written above. The figures of
+    // Boaz with a rod ('boazrod') and of James standing beside him
+    // ('jamesbuddy') are their own sets of pictures (characters.json);
+    // `look` is the catch-screen painting, `face` the picture on the button.
+    lineups: {
+      james: { face: 'james' },
+      boaz: {
+        face: 'boaz',
+        look: 'guest-boaz',
+        angler: { who: 'boazrod', height: 232 },
+        buddy: { who: 'jamesbuddy', height: 272, dx: -86, dy: 6 },
+        // At the weighing station the one who caught it stands by the fish.
+        trophy: [{ who: 'boaz', cm: 104 }, { who: 'james', cm: 120 }],
+      },
+    },
   },
   {
     // The grey "Gast" button: for whoever wants to try the game, or to
@@ -60,9 +78,39 @@ export function getTeam(profileId) {
   return TEAMS_BY_ID[profileId] || TEAMS[0];
 }
 
-/** Whose paintings a team is shown in (the catch screen): its own, or a borrowed one's. */
+/**
+ * Whose catch-screen paintings a team is shown in: its line-up's (Boaz with
+ * the rod), its own, or a borrowed one's.
+ */
 export function lookTeamId(team) {
-  return team.lookOf || team.id;
+  return team.look || team.lookOf || team.id;
+}
+
+/** Every catch-screen painting there is (each team's, each line-up's). */
+export function allLooks() {
+  const looks = new Set();
+  for (const team of TEAMS) {
+    looks.add(lookTeamId(team));
+    for (const id of lineupIds(team)) looks.add(lookTeamId(lineupOf(team, id)));
+  }
+  return [...looks];
+}
+
+/** Who can hold the rod in this team ([] when only one ever does). */
+export function lineupIds(team) {
+  return team.lineups ? Object.keys(team.lineups) : [];
+}
+
+/**
+ * The team as it fishes with `lineupId` at the rod: its figures, trophy
+ * line and paintings. An unknown id (or a team of one line-up) is the team
+ * as written. `lineup` says which it is.
+ */
+export function lineupOf(team, lineupId) {
+  const ids = lineupIds(team);
+  if (!ids.length) return team;
+  const id = ids.includes(lineupId) ? lineupId : ids[0];
+  return { ...team, ...team.lineups[id], lineup: id };
 }
 
 /** Is this the profile of which nothing is kept? */

@@ -15,6 +15,8 @@ Output, in assets/clean/:
     characters.json              how they fit together
     team_<team>.png              the two of a team together in one rope frame:
                                  its button on the title screen ("Spelen met:")
+    angler_<boy>.png             his face in a round game button: in James &
+                                 Boaz, the button that swaps who fishes
 
 What "fit together" means
   * Every pose of one boy is a separate painting, so he is never drawn at
@@ -22,8 +24,8 @@ What "fit together" means
     tackle box) in each pose and scales and shifts the pose until the
     seats coincide. In the game a change of pose then reads as the boy
     moving, not as the picture jumping.
-  * The boy who stands (Boaz) has no seat; his red boots are measured
-    instead.
+  * A boy who stands (Boaz beside James, James beside Boaz) has no seat;
+    his boots are measured instead (`STANDERS`: how to tell them).
   * Each pose with a rod gets the position of the rod's TIP: the game ties
     the fishing line to it.
   * All positions in characters.json are in output pixels, relative to the
@@ -61,8 +63,36 @@ BOY_POSES = ["ready", "castback", "castfwd", "wait", "wait2", "bite", "reel", "r
 BOYS = {
     "julian": dict(seat=(235, 742, 482, 973)),
     "james":  dict(seat=(254, 742, 559, 953)),
+    # Boaz with the rod (December 2026), on his red tackle box: its front
+    # with the fish sticker (his legs rest on the lid, his boots are to the
+    # right of it).
+    "boazrod": dict(seat=(218, 835, 420, 998)),
 }
 BOAZ_POSES = ["watch", "look", "point", "cheer"]
+
+
+def red_boots(rgba):
+    r, g, b = (rgba[..., i].astype(np.int16) for i in range(3))
+    return (r > 140) & (r - g > 70) & (r - b > 70) & (rgba[..., 3] > 128)
+
+
+def green_boots(rgba):
+    """James's dark green rubber boots (not his blue jeans, grey jacket, brown hair)."""
+    r, g, b = (rgba[..., i].astype(np.int16) for i in range(3))
+    return (g - b > 16) & (g >= r - 6) & (r < 150) & (g < 160) & (rgba[..., 3] > 128)
+
+
+# The boys who stand beside the angler: their boots (where they stand), and
+# how each pose is scaled to the first. Boaz's red boots are the same in
+# every painting, so their area says it; James's muddy olive boots are not
+# found as surely, so his scales were set by eye on the check sheet --
+# upright he is equally tall in "look" and "point", and his head the same
+# size throughout (December 2026).
+STANDERS = {
+    "boaz": dict(boots=red_boots),
+    "jamesbuddy": dict(boots=green_boots,
+                       scales={"watch": 1.0, "look": 0.91, "point": 0.92, "cheer": 0.92}),
+}
 
 # The dog's clips: frames per second kept, and the height he is stored at.
 DIRK_CLIPS = {"idle": dict(fps=10)}
@@ -175,14 +205,13 @@ def make_boy(name, meta):
     check_sheet(name, tiles)
 
 
-def make_boaz(meta):
-    def boots(rgba):
-        r, g, b = (rgba[..., i].astype(np.int16) for i in range(3))
-        return (r > 140) & (r - g > 70) & (r - b > 70) & (rgba[..., 3] > 128)
+def make_stander(name, meta):
+    boots = STANDERS[name]["boots"]
+    scales = STANDERS[name].get("scales")
     poses, tiles = {}, []
     base_area, body_height = None, None
     for pose in BOAZ_POSES:
-        src = RAW / f"char-boaz-{pose}.png"
+        src = RAW / f"char-{name}-{pose}.png"
         if not src.exists():
             print(f"[skip] {src.name} not found")
             continue
@@ -190,21 +219,22 @@ def make_boaz(meta):
         red = boots(rgba)
         if base_area is None:
             base_area = red.sum()
-        s = float(np.sqrt(red.sum() / base_area))
+        s = scales[pose] if scales else float(np.sqrt(red.sum() / base_area))
         scale = OUT_SCALE / s
         ys, xs = np.nonzero(red)
-        anchor = (xs.mean() * scale, ys.max() * scale)       # the ground between his boots
+        ground = ys.max() if not scales else np.nonzero((rgba[..., 3] > 128).any(axis=1))[0].max()
+        anchor = (xs.mean() * scale, ground * scale)          # the ground between his boots
         img, corner = place(rgba, scale, (-anchor[0], -anchor[1]))
         if body_height is None:
             body_height = img.height
-        out = CLEAN / f"char_boaz_{pose}.png"
+        out = CLEAN / f"char_{name}_{pose}.png"
         img.save(out, "PNG", optimize=True)
         poses[pose] = dict(file=out.name, w=img.width, h=img.height,
                            ox=round(corner[0]), oy=round(corner[1]))
         tiles.append((pose, img, corner, None, 1.0, s))
         print(f"[ok]   {out.name}  {img.width}x{img.height}  boots x{s:.2f}")
-    meta["boaz"] = dict(bodyHeight=body_height, poses=poses)
-    check_sheet("boaz", tiles)
+    meta[name] = dict(bodyHeight=body_height, poses=poses)
+    check_sheet(name, tiles)
 
 
 def make_dirk(meta):
@@ -400,6 +430,58 @@ def make_badges(meta):
         print(f"[skip] team_{VISITOR}.png: {picture.relative_to(ROOT)} not found")
 
 
+# In James & Boaz, the button that swaps who holds the rod shows the face
+# of the one who has it: his head (figure, pose, share of its height that is
+# head) in the round game button (assets/clean/icon-float.png), inside its
+# inner silver ring.
+FACES = {
+    "james": ("james", "ready", 0.31, 1.0),
+    "boaz": ("boazrod", "ready", 0.30, 0.92),
+}
+FACE_BUTTON_PX = 330       # the game shows it 110 px across: three times that
+
+
+def make_angler_faces(meta):
+    base_path = CLEAN / "icon-float.png"
+    if not base_path.exists():
+        print("[skip] angler faces: assets/clean/icon-float.png not found")
+        return
+    for face, (who, pose, share, size) in FACES.items():
+        if who not in meta or pose not in meta[who].get("poses", {}):
+            continue
+        base = Image.open(base_path).convert("RGBA")
+        w, h = base.size
+        # The inner silver ring: going out from the middle, the first light,
+        # colourless pixels.
+        arr = np.asarray(base).astype(np.int16)
+        cy, cx = h // 2, w // 2
+        r = 0
+        for x in range(cx, w):
+            pr, pg, pb, pa = arr[cy, x]
+            if pa > 128 and min(pr, pg, pb) > 150 and max(pr, pg, pb) - min(pr, pg, pb) < 60:
+                r = x - cx
+                break
+        radius = r - 3
+        side = radius * 2
+        fill = together([(figure_picture(meta, who, pose), share, 0.5, 0.56, size)])
+        inside = fill(side)
+        # (No green left from the green screen in the hair: green never above
+        # the middle of red and blue by much -- skin, hair and sky keep theirs.)
+        px = np.asarray(inside).astype(np.int16).copy()
+        px[..., 1] = np.minimum(px[..., 1], (px[..., 0] + px[..., 2]) // 2 + 30)
+        inside = Image.fromarray(px.astype(np.uint8), "RGBA")
+        ss = 4
+        disc = Image.new("L", (side * ss, side * ss), 0)
+        ImageDraw.Draw(disc).ellipse([0, 0, side * ss - 1, side * ss - 1], fill=255)
+        disc = disc.resize((side, side), Image.LANCZOS)
+        inside.putalpha(Image.fromarray(np.minimum(np.asarray(inside.getchannel("A")), np.asarray(disc))))
+        base.alpha_composite(inside, (cx - radius, cy - radius))
+        base = base.resize((FACE_BUTTON_PX, round(FACE_BUTTON_PX * h / w)), Image.LANCZOS)
+        out = CLEAN / f"angler_{face}.png"
+        base.save(out, "PNG", optimize=True)
+        print(f"[ok]   {out.name}  {base.width}x{base.height}  (ring at {r}px of {w})")
+
+
 def check_sheet(name, tiles):
     """All poses on one ground line, anchor (red) and rod tip (blue) marked."""
     if not tiles:
@@ -428,7 +510,7 @@ def check_sheet(name, tiles):
 
 
 def main():
-    known = list(BOYS) + ["boaz", "dirk"]
+    known = list(BOYS) + list(STANDERS) + ["dirk"]
     names = sys.argv[1:] or known
     if names == ["badges"]:
         names = []                       # only the pictures made from the figures
@@ -439,11 +521,12 @@ def main():
     for name in names:
         if name in BOYS:
             make_boy(name, meta)
-        elif name == "boaz":
-            make_boaz(meta)
+        elif name in STANDERS:
+            make_stander(name, meta)
         else:
             make_dirk(meta)
     make_badges(meta)
+    make_angler_faces(meta)
     out.write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
     print(f"[ok]   {out.relative_to(ROOT)}")
 

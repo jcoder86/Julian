@@ -245,3 +245,16 @@ zie hieronder).
 
 De stemmen zijn niet door Gemini nagekeken (`--check`): het Gemini-tegoed
 was op.
+
+## Ronde van 4 december 2026: Boaz vist ook
+
+In het team James & Boaz kan nu ook Boaz de hengel vasthouden (een knop in
+het spel wisselt ze). Alles hieronder is gemaakt en zit in het spel.
+
+| Wat | Hoe | Klaar |
+|---|---|---|
+| Boaz met de hengel op zijn rode viskistje, negen houdingen | Codex, `char-boazrod-<houding>` (eerst `ready`), daarna `python scripts/make_characters.py boazrod` | ja |
+| James staand naast Boaz, vier houdingen | Codex, `char-jamesbuddy-<houding>` (eerst `watch`), daarna `python scripts/make_characters.py jamesbuddy` | ja |
+| Vangstschermen met Boaz trots met de hengel en James naast hem | Codex, `catch-guest-boaz-<kaart>`, daarna `python scripts/make_paintings.py` | ja |
+| De gezichten op de wisselknop | `python scripts/make_characters.py badges` (`angler_james.png`, `angler_boaz.png`) | ja |
+

@@ -3,7 +3,7 @@
 
 import { catchKey, speciesForMap } from '../data/fish.js';
 import { JAMES_CATCHES } from '../data/jamesCatches.js';
-import { isVisitorProfile } from '../data/teams.js';
+import { isVisitorProfile, getTeam, lineupOf } from '../data/teams.js';
 
 const KEY_PREFIX = 'julians_game_';
 
@@ -17,6 +17,10 @@ const SELECTED_FLOAT_KEY = 'selectedFloat';
 // The boat chosen on the big ocean (data/boats.js). A new key: older saves
 // simply have none and start on the first boat.
 const SELECTED_BOAT_KEY = 'selectedBoat';
+// Who holds the rod in a team where either boy can (data/teams.js
+// `lineups`: James & Boaz). A new key: older saves have none, and the team
+// fishes as it always did.
+const ANGLER_KEY = 'angler';
 const LAST_CATCH_KEY = 'lastCatch';     // { species, size, lengthCm }
 // Trophy table: per species, per size, the LARGEST cm ever landed.
 //   { roach: { small: 9, medium: 22 }, pike: { large: 121 } }
@@ -352,6 +356,10 @@ export const SaveSystem = {
 
   setSelectedBoat(boatId)   { this.save(SELECTED_BOAT_KEY, boatId); },
   getSelectedBoat()         { return this.load(SELECTED_BOAT_KEY); },
+  setAngler(lineupId)       { this.save(ANGLER_KEY, lineupId); },
+  getAngler()               { return this.load(ANGLER_KEY); },
+  /** The playing team as it fishes now: with the chosen boy at the rod. */
+  currentTeam()             { return lineupOf(getTeam(this.getProfile()), this.getAngler()); },
 
   // ---------- Last catch ----------------------------------------------------
 

@@ -160,6 +160,15 @@ class Figure {
     this.root.y += dy;
   }
 
+  /** What to fade when the boys swap places. */
+  get shown() { return [this.root]; }
+
+  destroy() {
+    this.scene.tweens.killTweensOf(this.root);
+    for (const img of Object.values(this.images)) this.scene.tweens.killTweensOf(img);
+    this.root.destroy();
+  }
+
   /** A little jump: up and down again, the anchor stays put. */
   hop(height = 14, ms = 150) {
     if (this._hop) this._hop.stop();
@@ -215,6 +224,14 @@ class ClipFigure {
     this.sprite.y = this._baseY + dy;
     this.sprite.x += dx;
     this._baseY += dy;
+  }
+
+  get shown() { return this.sprite ? [this.sprite] : []; }
+
+  destroy() {
+    if (!this.sprite) return;
+    this.scene.tweens.killTweensOf(this.sprite);
+    this.sprite.destroy();
   }
 
   hop(height = 10, ms = 130) {
@@ -277,6 +294,26 @@ export class Crew {
     if (this.buddy) this.buddy.moveBy(dx, dy);
     this.seat = { x: seat.x, y: seat.y };
     if (this.angler) this.angler.update(0);
+  }
+
+  /**
+   * Fade the figures (the boys swapping places): from `from` to `to`
+   * alpha in `ms`, then `onDone`.
+   */
+  fade(from, to, ms, onDone) {
+    const shown = [this.angler, this.buddy].filter(Boolean).flatMap((f) => f.shown);
+    for (const obj of shown) obj.setAlpha(from);
+    if (!shown.length) { if (onDone) onDone(); return; }
+    this.scene.tweens.add({ targets: shown, alpha: to, duration: ms, ease: 'Sine.easeInOut', onComplete: onDone });
+  }
+
+  /** Gone (another boy takes the rod). */
+  destroy() {
+    this._clearTimers();
+    if (this.angler) this.angler.destroy();
+    if (this.buddy) this.buddy.destroy();
+    this.angler = null;
+    this.buddy = null;
   }
 
   /** Design point just above the angler's head (for the "fish on" sign). */

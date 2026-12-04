@@ -9,7 +9,7 @@ import { SaveSystem } from '../systems/SaveSystem.js';
 import { BAITS, baitFullTextureKey, baitSimpleTextureKey } from '../data/baits.js';
 import { FLOATS, floatFullTextureKey, floatTipTextureKey } from '../data/floats.js';
 import { MAPS, catchBgKey, catchBgImage } from '../data/maps.js';
-import { TEAMS, lookTeamId } from '../data/teams.js';
+import { TEAMS, allLooks, lineupIds, lineupOf } from '../data/teams.js';
 import { CHARACTERS_KEY, crewTextureKey, buildClipTexture } from '../systems/Crew.js';
 import { UI } from '../systems/Ui.js';
 import { TROPHY, trophyFigureKey } from './TrophyScene.js';
@@ -73,8 +73,9 @@ export class BootScene extends Phaser.Scene {
     //
     // One painting per map, plus the catch-screen painting of every team
     // on that map (the children are in it).
-    // (A visitor is shown in a painting he borrows: see lookTeamId.)
-    const painted = [...new Set(TEAMS.map(lookTeamId))];
+    // (A visitor is shown in a painting he borrows, and James & Boaz in
+    // another when Boaz holds the rod: see lookTeamId.)
+    const painted = allLooks();
     for (const map of MAPS) {
       this.load.image(map.backdropKey, map.backdropImage);
       // (A catch on the big ocean is weighed, not shown on a catch screen.)
@@ -121,6 +122,12 @@ export class BootScene extends Phaser.Scene {
     // as teamBadgeKey() in TitleScene).
     for (const team of TEAMS) {
       this.load.image(`team-${team.id}`, `clean/team_${team.id}.png`);
+      // In a team where either boy can fish: each boy's face, for the
+      // button that swaps them (scripts/make_characters.py).
+      for (const id of lineupIds(team)) {
+        const face = lineupOf(team, id).face;
+        this.load.image(`angler-${face}`, `clean/angler_${face}.png`);
+      }
     }
 
     // Reel + handle for the Phase 7 reeling-in mechanic.
@@ -150,6 +157,10 @@ export class BootScene extends Phaser.Scene {
     this.load.image(TROPHY.SCALE, 'clean/ui-scale.png');
     this.load.json(TROPHY.META, 'clean/trophy.json');
     const figures = new Set(TEAMS.flatMap((team) => (team.trophy || []).map((k) => k.who)));
+    // (Every line-up's too.)
+    for (const team of TEAMS) {
+      for (const id of lineupIds(team)) for (const k of lineupOf(team, id).trophy || []) figures.add(k.who);
+    }
     for (const who of figures) this.load.image(trophyFigureKey(who), `clean/trophy_${who}.png`);
 
     // Bulk-load all fish, bait and float sprites. Each key matches the

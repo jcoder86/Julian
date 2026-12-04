@@ -5,7 +5,6 @@ import { TEX } from './BootScene.js';
 import { fishTextureKey, isGiant, speciesNlName, weightKg } from '../data/fish.js';
 import { AudioManager, SFX } from '../systems/AudioManager.js';
 import { getMap } from '../data/maps.js';
-import { getTeam } from '../data/teams.js';
 import { SaveSystem } from '../systems/SaveSystem.js';
 import { UI, COLOR, lettering, addGlow, addRays, addGlints, addPlate, pressable } from '../systems/Ui.js';
 
@@ -201,7 +200,7 @@ export class TrophyScene extends Phaser.Scene {
     const stage = this.add.container(0, 0).setDepth(10);
     this._stage = stage;
     const meta = this.cache.json.get(TROPHY.META) || {};
-    const team = getTeam(SaveSystem.getProfile());
+    const team = SaveSystem.currentTeam();
     const kids = (team.trophy || []).filter((k) => meta.figures?.[k.who]
       && this.textures.exists(trophyFigureKey(k.who)));
     const tallest = Math.max(1, ...kids.map((k) => k.cm));

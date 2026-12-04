@@ -7,7 +7,7 @@ import { TEX } from './BootScene.js';
 import { fishTextureKey, isGiant, speciesNlName } from '../data/fish.js';
 import { AudioManager, SFX } from '../systems/AudioManager.js';
 import { getMap, catchBgKey } from '../data/maps.js';
-import { getTeam, lookTeamId } from '../data/teams.js';
+import { lookTeamId } from '../data/teams.js';
 import { SaveSystem } from '../systems/SaveSystem.js';
 import { UI, COLOR, lettering, addGlow, addHalo, addRays, addGlints, addPlate, pressable } from '../systems/Ui.js';
 
@@ -126,7 +126,7 @@ export class CatchDisplayScene extends Phaser.Scene {
     const worldCy = WORLD_TOP + WORLD_HEIGHT / 2;
     // The painting shows whoever is fishing, where they are fishing.
     const map = getMap(this.catchData.mapId);
-    const team = getTeam(SaveSystem.getProfile());
+    const team = SaveSystem.currentTeam();
     const bgKey = catchBgKey(lookTeamId(team), map.id);
     if (this.textures.exists(bgKey)) {
       const bg = this.add.image(worldCx, worldCy, bgKey);
