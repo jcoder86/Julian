@@ -12,9 +12,9 @@
  "figures": {
   "julian": {
    "file": "trophy_julian.png",
-   "w": 348,
+   "w": 358,
    "h": 720,
-   "headY": 19
+   "headY": 6
   },
   "james": {
    "file": "trophy_james.png",
@@ -27,6 +27,12 @@
    "w": 419,
    "h": 720,
    "headY": 6
+  },
+  "ollie": {
+   "file": "trophy_ollie.png",
+   "w": 409,
+   "h": 720,
+   "headY": 7
   },
   "dirk": {
    "file": "trophy_dirk.png",

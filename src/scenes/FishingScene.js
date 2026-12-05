@@ -829,7 +829,7 @@ export class FishingScene extends Phaser.Scene {
     }
     this._tryAttachDomVideoBackdrop();
     // Another boat: the children sit where its deck is, its things around them.
-    if (this.crew) this.crew.moveTo(this._seat());
+    if (this.crew) this.crew.moveTo(this._seat(), this._crewPlace());
     if (this.boatProps) this.boatProps.show(getBoat(SaveSystem.getSelectedBoat()));
   }
 
@@ -1119,8 +1119,17 @@ export class FishingScene extends Phaser.Scene {
     // screen. The crew owns the figures; the scene only needs to know
     // where the rod ends.
     // (In James & Boaz either boy may hold the rod: SaveSystem.currentTeam.)
-    this.crew = new Crew(this, SaveSystem.currentTeam(), this._seat());
+    this.crew = new Crew(this, SaveSystem.currentTeam(), this._seat(), this._crewPlace());
     this.rodTip = this.crew.tip;
+  }
+
+  /**
+   * Where the others stand here, if this map or boat wants them elsewhere
+   * than the team says (`crew` in data/maps.js / data/boats.js).
+   */
+  _crewPlace() {
+    const boat = this.map.boats ? getBoat(SaveSystem.getSelectedBoat()) : null;
+    return (boat && boat.crew) || this.map.crew || null;
   }
 
   /**

@@ -13,18 +13,40 @@ export const TEAMS = [
     // Also the save profile (SaveSystem). 'julian' keeps the original,
     // un-prefixed storage keys.
     id: 'julian',
-    label: 'Julian & Dirk',
-    collectionTitle: "Julian's vangst",
+    label: 'Julian, Ollie & Dirk',
+    collectionTitle: 'Vangst van Julian & Ollie',
     // `height`: design px from the top of the boy's head to the ground,
     // seated, in his "ready" pose.
     angler: { who: 'julian', height: 232 },
     // `dx`, `dy`: where the buddy's feet are, in design px from the
-    // bottom-left corner of the angler's seat.
-    buddy: { who: 'dirk', height: 126, dx: -64, dy: 4 },
+    // bottom-left corner of the angler's seat. Since December 2026 the
+    // buddy is Ollie, Julian's little brother, standing beside him...
+    buddy: { who: 'olliebuddy', height: 208, dx: -70, dy: 6 },
+    // ...and Dirk is always there too, sitting on the angler's other side,
+    // looking at the water (clear of the rod as it swings back). A map or
+    // boat may put them elsewhere: `crew` in maps.js / boats.js.
+    dog: { who: 'dirk', height: 126, dx: 200, dy: 10 },
     // How tall they REALLY are, in cm (standing; the dog sitting): at the
     // weighing station of the big ocean they stand beside the catch at
-    // their true size, so a shark towers over them (TrophyScene).
-    trophy: [{ who: 'julian', cm: 105 }, { who: 'dirk', cm: 40 }],
+    // their true size, so a shark towers over them (TrophyScene). Ollie's
+    // 92 cm is an estimate (a toddler of two and a half).
+    trophy: [{ who: 'julian', cm: 105 }, { who: 'ollie', cm: 92 }, { who: 'dirk', cm: 40 }],
+    // Either brother can hold the rod (December 2026), as in James & Boaz;
+    // one catch book. Ollie with the rod ('ollierod', his yellow tackle
+    // box) and Julian standing beside him ('julianbuddy').
+    lineups: {
+      julian: { face: 'julian' },
+      ollie: {
+        face: 'ollie',
+        look: 'julian-ollie',
+        angler: { who: 'ollierod', height: 204 },
+        buddy: { who: 'julianbuddy', height: 258, dx: -74, dy: 6 },
+        // (Ollie is smaller: his rod's tip, and the rig hanging from it, are
+        // nearer -- Dirk sits a little closer, clear of it.)
+        dog: { who: 'dirk', height: 126, dx: 168, dy: 12 },
+        trophy: [{ who: 'ollie', cm: 92 }, { who: 'julian', cm: 105 }, { who: 'dirk', cm: 40 }],
+      },
+    },
   },
   {
     // This profile was called "guest" when it was a try-it-out button, and

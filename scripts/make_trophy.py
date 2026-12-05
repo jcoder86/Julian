@@ -14,6 +14,7 @@ Input (assets/raw/, from scripts/gen_art.py):
     char-julian-stand.png     Julian standing, pointing up at his catch
     char-james-stand.png      James, the same
     char-boaz-point.png       Boaz pointing (one of his own poses)
+    char-olliebuddy-point.png Ollie pointing (likewise)
     char-dirk.png             Dirk, sitting
 
 Output (assets/clean/):
@@ -46,6 +47,7 @@ FIGURES = {
     "julian": "char-julian-stand",
     "james": "char-james-stand",
     "boaz": "char-boaz-point",
+    "ollie": "char-olliebuddy-point",     # (December 2026: one of his own poses too)
     "dirk": "char-dirk",
 }
 FIGURE_HEIGHT = 720       # px the figures are stored at (head to feet, about)

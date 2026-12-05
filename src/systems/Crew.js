@@ -251,25 +251,33 @@ class ClipFigure {
 export class Crew {
   /**
    * @param scene  the fishing scene
-   * @param team   an entry of data/teams.js
+   * @param team   an entry of data/teams.js (as it fishes now: its line-up)
    * @param seat   {x, y}: design position of the bottom-left corner of the
    *               angler's seat on this map's painting
+   * @param place  where the others are, if this map or boat wants them
+   *               elsewhere than the team says: { buddy: {dx, dy},
+   *               dog: {dx, dy} } (data/maps.js, data/boats.js `crew`)
    */
-  constructor(scene, team, seat) {
+  constructor(scene, team, seat, place = null) {
     this.scene = scene;
     this.team = team;
+    this.place = place || {};
     const meta = scene.cache.json.get(CHARACTERS_KEY) || {};
     const anglerDef = meta[team.angler.who];
-    const buddyDef = team.buddy && meta[team.buddy.who];
-
+    const make = (spec, def, depth) => {
+      const at = this._spotOf(spec, seat, this.place[spec === team.buddy ? 'buddy' : 'dog']);
+      return def.clips
+        ? new ClipFigure(scene, def, spec.height, at.x, at.y, depth)
+        : new Figure(scene, def, spec.height, at.x, at.y, depth);
+    };
     // The buddy stands a little behind the angler (drawn first).
-    this.buddy = null;
-    if (buddyDef) {
-      const bx = seat.x + team.buddy.dx;
-      const by = seat.y + team.buddy.dy;
-      this.buddy = buddyDef.clips
-        ? new ClipFigure(scene, buddyDef, team.buddy.height, bx, by, 9)
-        : new Figure(scene, buddyDef, team.buddy.height, bx, by, 9);
+    this.buddy = team.buddy && meta[team.buddy.who] ? make(team.buddy, meta[team.buddy.who], 9) : null;
+    // A team may have a dog as well (Julian & Ollie have Dirk): drawn in
+    // front of the boys or behind them, by where he sits.
+    this.dog = null;
+    if (team.dog && meta[team.dog.who]) {
+      const dy = (this.place.dog || team.dog).dy;
+      this.dog = make(team.dog, meta[team.dog.who], dy > 0 ? 10.5 : 9.5);
     }
     this.angler = anglerDef ? new Figure(scene, anglerDef, team.angler.height, seat.x, seat.y, 10) : null;
     this.seat = seat;
@@ -282,17 +290,34 @@ export class Crew {
     if (this.angler) this.angler.update(0);
   }
 
+  /** Where a companion stands: his team spot, or this map's/boat's, from the seat. */
+  _spotOf(spec, seat, override) {
+    const at = override || spec;
+    return { x: seat.x + at.dx, y: seat.y + at.dy };
+  }
+
   /**
    * Sit somewhere else: another boat has its deck nearer or further
-   * (`seat` in data/boats.js). The figures keep their poses.
+   * (`seat` in data/boats.js), and may want the others elsewhere too
+   * (`place`). The figures keep their poses.
    */
-  moveTo(seat) {
-    const dx = seat.x - this.seat.x;
-    const dy = seat.y - this.seat.y;
-    if (!dx && !dy) return;
-    if (this.angler) this.angler.moveBy(dx, dy);
-    if (this.buddy) this.buddy.moveBy(dx, dy);
+  moveTo(seat, place = this.place) {
+    const team = this.team;
+    const moves = [];
+    if (this.angler) moves.push([this.angler, this.seat, seat]);
+    if (this.buddy) {
+      moves.push([this.buddy, this._spotOf(team.buddy, this.seat, this.place.buddy),
+                  this._spotOf(team.buddy, seat, (place || {}).buddy)]);
+    }
+    if (this.dog) {
+      moves.push([this.dog, this._spotOf(team.dog, this.seat, this.place.dog),
+                  this._spotOf(team.dog, seat, (place || {}).dog)]);
+    }
+    for (const [figure, from, to] of moves) {
+      if (to.x !== from.x || to.y !== from.y) figure.moveBy(to.x - from.x, to.y - from.y);
+    }
     this.seat = { x: seat.x, y: seat.y };
+    this.place = place || {};
     if (this.angler) this.angler.update(0);
   }
 
@@ -301,7 +326,7 @@ export class Crew {
    * alpha in `ms`, then `onDone`.
    */
   fade(from, to, ms, onDone) {
-    const shown = [this.angler, this.buddy].filter(Boolean).flatMap((f) => f.shown);
+    const shown = [this.angler, this.buddy, this.dog].filter(Boolean).flatMap((f) => f.shown);
     for (const obj of shown) obj.setAlpha(from);
     if (!shown.length) { if (onDone) onDone(); return; }
     this.scene.tweens.add({ targets: shown, alpha: to, duration: ms, ease: 'Sine.easeInOut', onComplete: onDone });
@@ -312,8 +337,10 @@ export class Crew {
     this._clearTimers();
     if (this.angler) this.angler.destroy();
     if (this.buddy) this.buddy.destroy();
+    if (this.dog) this.dog.destroy();
     this.angler = null;
     this.buddy = null;
+    this.dog = null;
   }
 
   /** Design point just above the angler's head (for the "fish on" sign). */
@@ -365,6 +392,7 @@ export class Crew {
         this._buddy('point', SNAP_MS);
         if (this.angler) this.angler.hop(10, 110);
         if (this.buddy) this.buddy.hop();
+        if (this.dog) this.dog.hop();
         break;
       case 'reel':
         this._buddy('point', FADE_MS);
@@ -381,6 +409,7 @@ export class Crew {
         this._buddy('cheer', SNAP_MS);
         if (this.angler) this.angler.hop(16, 170);
         if (this.buddy) this.buddy.hop(22, 190);
+        if (this.dog) this.dog.hop(14, 150);
         break;
       default:
         break;

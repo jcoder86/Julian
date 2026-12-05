@@ -61,12 +61,17 @@ BOY_POSES = ["ready", "castback", "castfwd", "wait", "wait2", "bite", "reel", "r
 # A boy on a seat: `seat` is a piece of the tackle box in his "ready"
 # painting that his legs never cover (left, top, right, bottom in px).
 BOYS = {
-    "julian": dict(seat=(235, 742, 482, 973)),
+    # (Julian painted again in December 2026, a little more like himself:
+    # the front of his green box with the fish and leaf stickers.)
+    "julian": dict(seat=(90, 830, 345, 958)),
     "james":  dict(seat=(254, 742, 559, 953)),
     # Boaz with the rod (December 2026), on his red tackle box: its front
     # with the fish sticker (his legs rest on the lid, his boots are to the
     # right of it).
     "boazrod": dict(seat=(218, 835, 420, 998)),
+    # Ollie, Julian's little brother, on his yellow box (December 2026): its
+    # front with the fish sticker, under the blue lid.
+    "ollierod": dict(seat=(262, 805, 490, 940)),
 }
 BOAZ_POSES = ["watch", "look", "point", "cheer"]
 
@@ -92,6 +97,11 @@ STANDERS = {
     "boaz": dict(boots=red_boots),
     "jamesbuddy": dict(boots=green_boots,
                        scales={"watch": 1.0, "look": 0.91, "point": 0.92, "cheer": 0.92}),
+    # Ollie beside Julian, Julian beside Ollie (December 2026): brown boots,
+    # like their khaki or navy shorts too much to find by colour -- they
+    # stand on the lowest point of the figure, scales by eye.
+    "olliebuddy": dict(scales={"watch": 1.05, "look": 1.0, "point": 1.0, "cheer": 1.0}),
+    "julianbuddy": dict(scales={"watch": 1.0, "look": 1.0, "point": 1.0, "cheer": 1.0}),
 }
 
 # The dog's clips: frames per second kept, and the height he is stored at.
@@ -206,7 +216,7 @@ def make_boy(name, meta):
 
 
 def make_stander(name, meta):
-    boots = STANDERS[name]["boots"]
+    boots = STANDERS[name].get("boots")
     scales = STANDERS[name].get("scales")
     poses, tiles = {}, []
     base_area, body_height = None, None
@@ -216,13 +226,20 @@ def make_stander(name, meta):
             print(f"[skip] {src.name} not found")
             continue
         rgba = load_keyed(src)
-        red = boots(rgba)
+        solid = rgba[..., 3] > 128
+        if boots:
+            red = boots(rgba)
+        else:
+            # The feet: what there is of him in his lowest rows.
+            rows = np.nonzero(solid.any(axis=1))[0]
+            red = solid.copy()
+            red[:rows.max() - round((rows.max() - rows.min()) * 0.06)] = False
         if base_area is None:
             base_area = red.sum()
         s = scales[pose] if scales else float(np.sqrt(red.sum() / base_area))
         scale = OUT_SCALE / s
         ys, xs = np.nonzero(red)
-        ground = ys.max() if not scales else np.nonzero((rgba[..., 3] > 128).any(axis=1))[0].max()
+        ground = ys.max() if not scales else np.nonzero(solid.any(axis=1))[0].max()
         anchor = (xs.mean() * scale, ground * scale)          # the ground between his boots
         img, corner = place(rgba, scale, (-anchor[0], -anchor[1]))
         if body_height is None:
@@ -306,8 +323,10 @@ def make_dirk(meta):
 # head, and where it goes in the picture -- centre x, centre y and size, as
 # shares of the picture's side. The first is behind, the last in front.
 BADGES = {
-    "julian": [("julian", "ready", 0.31, 0.30, 0.46, 0.60),
-               ("dirk", "idle", 0.47, 0.73, 0.52, 0.52)],
+    # (Since December 2026 with Ollie: the brothers side by side, Dirk in front.)
+    "julian": [("julian", "ready", 0.31, 0.32, 0.34, 0.52),
+               ("ollierod", "ready", 0.30, 0.70, 0.40, 0.46),
+               ("dirk", "idle", 0.47, 0.52, 0.78, 0.44)],
     "guest": [("james", "ready", 0.31, 0.29, 0.45, 0.60),
               ("boaz", "look", 0.30, 0.72, 0.50, 0.56)],
 }
@@ -437,6 +456,8 @@ def make_badges(meta):
 FACES = {
     "james": ("james", "ready", 0.31, 1.0),
     "boaz": ("boazrod", "ready", 0.30, 0.92),
+    "julian": ("julian", "ready", 0.31, 0.95),
+    "ollie": ("ollierod", "ready", 0.30, 0.95),
 }
 FACE_BUTTON_PX = 330       # the game shows it 110 px across: three times that
 

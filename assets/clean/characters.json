@@ -16,105 +16,105 @@
   }
  },
  "julian": {
-  "bodyHeight": 334,
+  "bodyHeight": 314,
   "poses": {
    "ready": {
     "file": "char_julian_ready.png",
-    "w": 482,
-    "h": 399,
-    "ox": -2,
-    "oy": -374,
+    "w": 414,
+    "h": 376,
+    "ox": 13,
+    "oy": -353,
     "tip": [
-     478,
-     -370
+     425,
+     -352
     ]
    },
    "castback": {
     "file": "char_julian_castback.png",
-    "w": 482,
-    "h": 384,
-    "ox": -210,
-    "oy": -358,
+    "w": 318,
+    "h": 363,
+    "ox": -49,
+    "oy": -339,
     "tip": [
-     -209,
-     -353
+     -48,
+     -338
     ]
    },
    "castfwd": {
     "file": "char_julian_castfwd.png",
-    "w": 540,
-    "h": 332,
-    "ox": -1,
-    "oy": -306,
+    "w": 516,
+    "h": 325,
+    "ox": 13,
+    "oy": -299,
     "tip": [
-     538,
-     -230
+     528,
+     -213
     ]
    },
    "wait": {
     "file": "char_julian_wait.png",
-    "w": 485,
-    "h": 399,
-    "ox": -3,
-    "oy": -374,
+    "w": 460,
+    "h": 328,
+    "ox": 13,
+    "oy": -304,
     "tip": [
-     479,
-     -371
+     472,
+     -302
     ]
    },
    "wait2": {
     "file": "char_julian_wait2.png",
-    "w": 481,
-    "h": 398,
-    "ox": -2,
-    "oy": -374,
+    "w": 472,
+    "h": 340,
+    "ox": 11,
+    "oy": -319,
     "tip": [
-     476,
-     -372
+     481,
+     -318
     ]
    },
    "bite": {
     "file": "char_julian_bite.png",
-    "w": 471,
-    "h": 400,
-    "ox": -9,
-    "oy": -383,
+    "w": 375,
+    "h": 398,
+    "ox": 1,
+    "oy": -373,
     "tip": [
-     461,
-     -346
+     374,
+     -349
     ]
    },
    "reel": {
     "file": "char_julian_reel.png",
-    "w": 486,
-    "h": 381,
-    "ox": -19,
-    "oy": -359,
+    "w": 494,
+    "h": 382,
+    "ox": 13,
+    "oy": -356,
     "tip": [
-     466,
-     -337
+     505,
+     -317
     ]
    },
    "reel2": {
     "file": "char_julian_reel2.png",
-    "w": 495,
-    "h": 334,
-    "ox": -1,
-    "oy": -306,
+    "w": 493,
+    "h": 309,
+    "ox": 16,
+    "oy": -285,
     "tip": [
-     493,
-     -151
+     507,
+     -213
     ]
    },
    "cheer": {
     "file": "char_julian_cheer.png",
-    "w": 319,
-    "h": 426,
-    "ox": 0,
-    "oy": -401,
+    "w": 244,
+    "h": 398,
+    "ox": 13,
+    "oy": -375,
     "tip": [
-     316,
-     -399
+     195,
+     -375
     ]
    }
   }
@@ -390,6 +390,176 @@
     "h": 611,
     "ox": -158,
     "oy": -610
+   }
+  }
+ },
+ "ollierod": {
+  "bodyHeight": 330,
+  "poses": {
+   "ready": {
+    "file": "char_ollierod_ready.png",
+    "w": 364,
+    "h": 349,
+    "ox": -7,
+    "oy": -334,
+    "tip": [
+     355,
+     -333
+    ]
+   },
+   "castback": {
+    "file": "char_ollierod_castback.png",
+    "w": 390,
+    "h": 372,
+    "ox": -162,
+    "oy": -353,
+    "tip": [
+     -161,
+     -352
+    ]
+   },
+   "castfwd": {
+    "file": "char_ollierod_castfwd.png",
+    "w": 549,
+    "h": 322,
+    "ox": -6,
+    "oy": -306,
+    "tip": [
+     541,
+     -263
+    ]
+   },
+   "wait": {
+    "file": "char_ollierod_wait.png",
+    "w": 365,
+    "h": 349,
+    "ox": -7,
+    "oy": -334,
+    "tip": [
+     356,
+     -333
+    ]
+   },
+   "wait2": {
+    "file": "char_ollierod_wait2.png",
+    "w": 364,
+    "h": 349,
+    "ox": -7,
+    "oy": -334,
+    "tip": [
+     355,
+     -333
+    ]
+   },
+   "bite": {
+    "file": "char_ollierod_bite.png",
+    "w": 388,
+    "h": 378,
+    "ox": -41,
+    "oy": -364,
+    "tip": [
+     345,
+     -341
+    ]
+   },
+   "reel": {
+    "file": "char_ollierod_reel.png",
+    "w": 485,
+    "h": 360,
+    "ox": -24,
+    "oy": -345,
+    "tip": [
+     459,
+     -316
+    ]
+   },
+   "reel2": {
+    "file": "char_ollierod_reel2.png",
+    "w": 529,
+    "h": 325,
+    "ox": -6,
+    "oy": -308,
+    "tip": [
+     522,
+     -174
+    ]
+   },
+   "cheer": {
+    "file": "char_ollierod_cheer.png",
+    "w": 226,
+    "h": 384,
+    "ox": -8,
+    "oy": -369,
+    "tip": [
+     183,
+     -369
+    ]
+   }
+  }
+ },
+ "olliebuddy": {
+  "bodyHeight": 524,
+  "poses": {
+   "watch": {
+    "file": "char_olliebuddy_watch.png",
+    "w": 246,
+    "h": 524,
+    "ox": -97,
+    "oy": -523
+   },
+   "look": {
+    "file": "char_olliebuddy_look.png",
+    "w": 180,
+    "h": 579,
+    "ox": -95,
+    "oy": -579
+   },
+   "point": {
+    "file": "char_olliebuddy_point.png",
+    "w": 318,
+    "h": 559,
+    "ox": -95,
+    "oy": -559
+   },
+   "cheer": {
+    "file": "char_olliebuddy_cheer.png",
+    "w": 348,
+    "h": 529,
+    "ox": -135,
+    "oy": -528
+   }
+  }
+ },
+ "julianbuddy": {
+  "bodyHeight": 554,
+  "poses": {
+   "watch": {
+    "file": "char_julianbuddy_watch.png",
+    "w": 247,
+    "h": 554,
+    "ox": -73,
+    "oy": -553
+   },
+   "look": {
+    "file": "char_julianbuddy_look.png",
+    "w": 155,
+    "h": 557,
+    "ox": -73,
+    "oy": -556
+   },
+   "point": {
+    "file": "char_julianbuddy_point.png",
+    "w": 308,
+    "h": 554,
+    "ox": -78,
+    "oy": -554
+   },
+   "cheer": {
+    "file": "char_julianbuddy_cheer.png",
+    "w": 357,
+    "h": 547,
+    "ox": -179,
+    "oy": -546
    }
   }
  }

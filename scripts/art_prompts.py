@@ -1706,3 +1706,110 @@ for _map, (_ground, _layout) in CATCH_GROUND.items():
         refs=[_layout, "assets/raw/char-boazrod-ready.png", "assets/raw/char-james-ready.png"],
         brief=CATCH_SCREEN.format(ground=_ground, who=CATCH_WHO_BOAZ, cast=who_is_who("boaz", "james")),
     )
+
+# ---------------------------------------------------------------------------
+# December 2026: Ollie, Julian's little brother, joins Julian & Dirk -- and
+# either brother can hold the rod (a button swaps them, as for James &
+# Boaz); Dirk is always there too. Julian is painted again from new photos,
+# a little more like himself. Photos (git-ignored): work/photos/julian-4.jpg
+# (Julian), ollie-3.jpg (Ollie), ollie-julian-1/2.jpg (both: Ollie on the
+# left, Julian on the right).
+# ---------------------------------------------------------------------------
+
+BOYS["julian"]["look"] = (
+    "a 4-year-old boy with a slim face, very blond, straight, silky hair that falls "
+    "softly over his forehead to just above his eyebrows and over the tops of his ears, "
+    "big blue eyes -- wide OPEN and clearly visible, also when he laughs (he does not "
+    "squint) -- rosy cheeks and a warm, open smile, wearing an olive-green "
+    "hooded outdoor jacket with a round leaf badge on the sleeve, khaki cargo shorts, "
+    "thick cream socks and brown lace-up hiking boots")
+BOYS["julian"]["photos"] = ["work/photos/julian-4.jpg", "work/photos/ollie-julian-1.jpg",
+                            "work/photos/ollie-julian-2.jpg", "work/photos/kind-foto-6.jpg"]
+JULIAN_PHOTO_NOTE = ("(In the photos of two boys in striped pyjamas, JULIAN is the taller boy on the "
+                     "RIGHT; the small boy on the left is his little brother: do NOT draw him.)")
+# The jobs for Julian, made again with the new look and photos.
+for _pose, _text in BOY_POSES.items():
+    _first = _pose == "ready"
+    JOBS[f"char-julian-{_pose}"] = dict(
+        out=f"assets/raw/char-julian-{_pose}.png",
+        refs=[STYLE_REF] + BOYS["julian"]["photos"] + ([] if _first else ["assets/raw/char-julian-ready.png"]),
+        brief=BOY.format(look=BOYS["julian"]["look"], seat=BOYS["julian"]["seat"], pose=_text,
+                         same=JULIAN_PHOTO_NOTE if _first else JULIAN_PHOTO_NOTE + " " + SAME),
+    )
+JOBS["char-julian-stand"] = dict(
+    out="assets/raw/char-julian-stand.png",
+    refs=[STYLE_REF] + BOYS["julian"]["photos"] + ["assets/raw/char-julian-ready.png"],
+    brief=BOY_STAND.format(look=BOYS["julian"]["look"]).replace(
+        "The LAST reference image", JULIAN_PHOTO_NOTE + " The LAST reference image"))
+
+OLLIE_LOOK = (
+    "a little boy of about two and a half -- a toddler, clearly smaller and younger than "
+    "his 4-year-old brother -- with a round face, very blond, short, soft hair, ears that "
+    "stick out a little, round rosy cheeks and a big open-mouthed laugh, wearing a BLUE "
+    "hooded outdoor jacket with a round badge on the sleeve (the same kind of jacket as his "
+    "big brother's olive-green one, but blue), navy-blue cargo shorts, thick cream socks and "
+    "small brown lace-up boots")
+OLLIE_PHOTOS = ["work/photos/ollie-3.jpg", "work/photos/ollie-julian-1.jpg", "work/photos/ollie-julian-2.jpg"]
+OLLIE_PHOTO_NOTE = ("(In the photos of two boys in striped pyjamas, OLLIE is the small boy on the LEFT; "
+                    "the taller boy on the right is his big brother: do NOT draw him.)")
+OLLIE_SEAT = "a small bright YELLOW tackle box with a blue lid and a fish sticker on its side"
+for _pose, _text in BOY_POSES.items():
+    _first = _pose == "ready"
+    JOBS[f"char-ollierod-{_pose}"] = dict(
+        out=f"assets/raw/char-ollierod-{_pose}.png",
+        refs=[STYLE_REF] + OLLIE_PHOTOS + ([] if _first else ["assets/raw/char-ollierod-ready.png"]),
+        brief=BOY.format(look=OLLIE_LOOK, seat=OLLIE_SEAT, pose=_text,
+                         same=OLLIE_PHOTO_NOTE if _first else OLLIE_PHOTO_NOTE + " " + SAME),
+    )
+
+STANDING_BUDDY = CHAR_STYLE + """
+WHO: {look}. The PHOTOS show the real boy: give the character HIS face,
+HIS hair and HIS expression, so that his parents recognise him at once.
+{note}
+The reference image of the same boy painted for the game shows how he
+already looks there: keep his face, hair and clothes exactly the same.
+{same}
+POSE: {pose}
+
+FRAMING: he STANDS, seen from the side-front (three-quarter view), his body
+turned to the right. Full body, complete from head to boots, filling most
+of the image's height; nothing is cropped. He holds nothing: no rod, no
+seat. He is alone: no dog, no other people.
+""" + GREEN
+SAME_STANDING = ("The LAST reference image is this same boy in this same set: keep him exactly the "
+                 "same -- face, hair, clothes, his size in the image -- and change only the pose.")
+for _who, _look, _photos, _note, _game in (
+        ("olliebuddy", OLLIE_LOOK, OLLIE_PHOTOS, OLLIE_PHOTO_NOTE, "assets/raw/char-ollierod-ready.png"),
+        ("julianbuddy", BOYS["julian"]["look"], BOYS["julian"]["photos"], JULIAN_PHOTO_NOTE,
+         "assets/raw/char-julian-stand.png")):
+    for _pose, _text in BOAZ_POSES.items():
+        _first = _pose == "watch"
+        JOBS[f"char-{_who}-{_pose}"] = dict(
+            out=f"assets/raw/char-{_who}-{_pose}.png",
+            refs=[STYLE_REF] + _photos + [_game] + ([] if _first else [f"assets/raw/char-{_who}-watch.png"]),
+            brief=STANDING_BUDDY.format(look=_look, note=_note, pose=_text,
+                                        same="" if _first else SAME_STANDING),
+        )
+
+CAST["julian"] = ("JULIAN: 4 years old, slim face, very blond straight hair falling over his forehead, "
+                  "olive-green hooded jacket, khaki shorts, cream socks, brown boots.")
+CAST["ollie"] = ("OLLIE: Julian's little brother, a toddler of two and a half, clearly the smallest; "
+                 "very blond short hair, blue hooded jacket, navy shorts, cream socks, brown boots.")
+CATCH_JULIAN = ("Julian sits cross-legged with his little brother Ollie snuggled up beside him, and "
+                "Dirk the dog lying right next to them")
+CATCH_JULIAN_OLLIE = ("little Ollie sits in front, proudly holding a fishing rod upright, his big "
+                      "brother Julian right beside him with an arm around his shoulders, and Dirk the "
+                      "dog lying right next to them")
+for _map, (_ground, _layout) in CATCH_GROUND.items():
+    JOBS[f"catch-julian-{_map}"] = dict(
+        out=f"assets/raw/catch-julian-{_map}.png",
+        refs=[_layout, "assets/raw/char-julian-ready.png", "assets/raw/char-ollierod-ready.png",
+              "assets/raw/char-dirk.png"],
+        brief=CATCH_SCREEN.format(ground=_ground, who=CATCH_JULIAN, cast=who_is_who("julian", "ollie", "dirk")),
+    )
+    JOBS[f"catch-julian-ollie-{_map}"] = dict(
+        out=f"assets/raw/catch-julian-ollie-{_map}.png",
+        refs=[_layout, "assets/raw/char-ollierod-ready.png", "assets/raw/char-julian-ready.png",
+              "assets/raw/char-dirk.png"],
+        brief=CATCH_SCREEN.format(ground=_ground, who=CATCH_JULIAN_OLLIE, cast=who_is_who("ollie", "julian", "dirk")),
+    )

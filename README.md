@@ -409,6 +409,21 @@ catches are its own -- plus the two figures on the jetty: the boy with the
 rod and his buddy. (The second team's profile id is `guest`: that is what
 the button was called when James started saving his catches under it.)
 
+In **Julian, Ollie & Dirk** (since December 2026; the profile id stays
+`julian`) Julian's little brother Ollie came along: there are always three
+-- the boy with the rod, his brother standing beside him and Dirk sitting
+on the angler's other side, looking at the water and clear of the rod as it
+swings back. Either brother can hold the rod, exactly as below for James &
+Boaz: Ollie with the rod on his yellow tackle box (`char-ollierod-*`),
+Julian standing beside him (`char-julianbuddy-*`), Ollie standing beside
+Julian (`char-olliebuddy-*`), catch screens with all three
+(`catch-julian-<map>`, and `catch-julian-ollie-<map>` when Ollie holds the
+rod). Julian himself was painted again from new photos, a little more like
+himself. The figures of a team stand where `teams.js` says (`buddy`,
+`dog`: from the angler's seat); a map or boat can put them elsewhere
+(`crew` in `maps.js` / `boats.js`) where that would put someone on
+something odd.
+
 In **James & Boaz** either boy can hold the rod (`lineups` in
 `src/data/teams.js`). A fifth round button under the other four, only for
 that team, shows the face of the one who fishes now; a tap while the rig

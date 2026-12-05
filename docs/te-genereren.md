@@ -258,3 +258,18 @@ het spel wisselt ze). Alles hieronder is gemaakt en zit in het spel.
 | Vangstschermen met Boaz trots met de hengel en James naast hem | Codex, `catch-guest-boaz-<kaart>`, daarna `python scripts/make_paintings.py` | ja |
 | De gezichten op de wisselknop | `python scripts/make_characters.py badges` (`angler_james.png`, `angler_boaz.png`) | ja |
 
+## Ronde van 5 december 2026: Ollie erbij
+
+Julians kleine broertje Ollie hoort bij Julian & Dirk; ook Ollie kan vissen
+(de wisselknop, net als bij James & Boaz). Dirk is er altijd bij. Julian is
+opnieuw geschilderd naar nieuwe foto's (`work/photos/julian-4.jpg`,
+`ollie-julian-1/2.jpg`), iets meer zoals hij echt is.
+
+| Wat | Hoe | Klaar |
+|---|---|---|
+| Julian opnieuw: negen houdingen met hengel en staand voor de weegplaats | Codex, `char-julian-<houding>` (eerst `ready`), `char-julian-stand`, daarna `make_characters.py julian`, `make_trophy.py` | ja |
+| Ollie met de hengel op zijn gele viskistje, negen houdingen | Codex, `char-ollierod-<houding>`, daarna `make_characters.py ollierod` | ja |
+| Ollie staand naast Julian, Julian staand naast Ollie, elk vier houdingen | Codex, `char-olliebuddy-*`, `char-julianbuddy-*`, daarna `make_characters.py olliebuddy julianbuddy` | ja |
+| Vangstschermen met Julian, Ollie en Dirk; en met Ollie trots met de hengel | Codex, `catch-julian-<kaart>`, `catch-julian-ollie-<kaart>`, daarna `make_paintings.py` | ja |
+| Teamknop met drie hoofden, gezichten op de wisselknop | `make_characters.py badges` | ja |
+
