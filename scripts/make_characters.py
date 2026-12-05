@@ -433,6 +433,15 @@ def make_badges(meta):
         print("[skip] badges: assets/clean/ui-ring.png not found (python scripts/make_ui.py)")
         return
     for team, heads in BADGES.items():
+        # (Since December 2026 a painted portrait of the team, as on the
+        # title screen -- assets/raw/ui-team-<id>.png; else the heads of the
+        # game's figures.)
+        portrait = RAW / f"ui-team-{team}.png"
+        if portrait.exists():
+            badge = framed(FACE_PX, whole_picture(portrait))
+            badge.save(CLEAN / f"team_{team}.png", "PNG", optimize=True)
+            print(f"[ok]   team_{team}.png  {badge.width}x{badge.height}  (painted portrait)")
+            continue
         if any(who not in meta for who, *_ in heads):
             continue
         badge = framed(FACE_PX, together(
@@ -449,10 +458,6 @@ def make_badges(meta):
         print(f"[skip] team_{VISITOR}.png: {picture.relative_to(ROOT)} not found")
 
 
-# In James & Boaz, the button that swaps who holds the rod shows the face
-# of the one who has it: his head (figure, pose, share of its height that is
-# head) in the round game button (assets/clean/icon-float.png), inside its
-# inner silver ring.
 # The faces on the button that swaps who holds the rod: the boy you swap TO
 # (FishingScene). Cut from the big original picture (assets/raw/), so the
 # face stays sharp: `centre` and `head` are the middle of his head and its

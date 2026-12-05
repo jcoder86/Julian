@@ -36,7 +36,7 @@ PAINTINGS = {
     "backdrop-sea":     "the sea from the stone harbour pier (map 'sea')",
     "mapselect":        "the wall behind the 'where shall we fish?' screen",
     "ui-wall":          "the bare cabin wall behind the fish collection",
-    "start-friends":    "the title screen: the three friends and the dog",
+    "start-friends":    "the title screen: the four boys and the dog",
     # The catch screen, per team (save profile) and map:
     "catch-julian-lake": "Julian, Ollie and Dirk on the jetty",
     "catch-julian-sea": "Julian, Ollie and Dirk on the stone quay",

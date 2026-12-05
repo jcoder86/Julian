@@ -1817,3 +1817,104 @@ for _map, (_ground, _layout) in CATCH_GROUND.items():
               "assets/raw/char-dirk.png"],
         brief=CATCH_SCREEN.format(ground=_ground, who=CATCH_JULIAN_OLLIE, cast=who_is_who("ollie", "julian", "dirk")),
     )
+
+# ---------------------------------------------------------------------------
+# December 2026: the title screen again -- Ollie joins as the fourth boy,
+# and every face is painted from the boys' photos (git-ignored, in
+# work/photos/), so that they look much more like themselves.
+# ---------------------------------------------------------------------------
+
+# (Boaz is as tall as Julian -- about 105 cm -- not "small".)
+CAST["boaz"] = ("BOAZ: 4 years old, as tall as Julian; light brown tousled hair, blue sweatshirt "
+                "with a colourful print, jeans, red rubber boots.")
+
+START_SCREEN_FOUR = """\
+Repaint the title screen of the children's fishing game "Julian's
+Visavontuur".
+
+REFERENCE IMAGES, in this order:
+1. The current title screen: keep its place (a sunny forest stream with a
+   waterfall), its rich, warm, realistic storybook-painting style, and above
+   all its wooden title sign with the words "Julian's Visavontuur" -- same
+   lettering, same colours, same spot in the upper right. Do NOT copy the
+   children's faces from it: they are painted anew from the photos below.
+2. A photo of the real JAMES (7).
+3. A photo of the real BOAZ (4).
+4. A photo of the real JULIAN (4).
+5. A photo of the real OLLIE (two and a half), Julian's little brother.
+6. A photo of Ollie and Julian together: OLLIE is the small boy on the
+   LEFT, JULIAN the taller boy on the RIGHT.
+7.-10. How James, Boaz, Julian and Ollie are painted in the game: their
+   CLOTHES come from these (and the painting style).
+11. Dirk, the dog.
+
+THE FACES ARE THE POINT: each boy must be recognisable at once, to his own
+parents, from his photo -- his own face shape, eyes, eyebrows, nose,
+mouth, ears and hair (its colour, its cut, how it falls). Paint the
+children from the photos, not as generic cartoon children. Julian's eyes
+are wide open (he does not squint), even when he laughs.
+
+The words must read exactly:
+Julian's Visavontuur
+
+Four friends and the dog stand together on the path at the left, all
+looking at the viewer and laughing: James at the back, the tallest, one
+hand on Julian's shoulder; Julian in front of him, holding a fishing rod
+upright; little Ollie right in front of Julian, the smallest of them all,
+Julian's free arm around him; Boaz next to them, waving; Dirk sitting at
+their feet. True to their real heights: James 120 cm, Julian and Boaz
+105 cm, Ollie 92 cm -- Ollie clearly the smallest, James clearly the
+tallest. The group fills the left half of the picture (at most a little
+more), from the bottom edge up to about three quarters of its height.
+
+""" + who_is_who("james", "boaz", "julian", "ollie", "dirk") + """
+The lower right quarter of the picture stays calm and uncluttered --
+just the stream -- because two buttons are placed there later.
+
+No other people. No text other than the title sign. 4:3 landscape.
+"""
+JOBS["start"] = dict(
+    out="assets/raw/start-friends.png",
+    refs=["assets/raw/start-friends.png",
+          "work/photos/kind-foto-4.jpg", "work/photos/kind-foto-2.jpg",
+          "work/photos/julian-4.jpg", "work/photos/ollie-3.jpg", "work/photos/ollie-julian-1.jpg",
+          "assets/raw/char-james-ready.png", "assets/raw/char-boaz-look.png",
+          "assets/raw/char-julian-ready.png", "assets/raw/char-ollierod-ready.png",
+          "assets/raw/char-dirk.png"],
+    brief=START_SCREEN_FOUR)
+
+# The round pictures on the teams' START buttons (December 2026): the boys'
+# heads as painted on the new title screen. scripts/make_characters.py puts
+# them in the rope ring (team_<id>.png).
+TEAM_PORTRAIT = """\
+The round portrait on a team's START button in the children's fishing game
+"Julian's Visavontuur": {who}, heads close together, all laughing at the
+viewer -- head and shoulders, against a plain, pale summer sky.
+
+The FIRST reference image is the game's title screen: paint them exactly
+as they are there -- the same faces, hair and clothes, the same rich, warm
+storybook-painting style. The photos after it show the real boys: their
+faces must stay recognisable at once. {note}
+
+Square image. The heads fill the middle of it, close to the camera; the
+shoulders run off the bottom edge. Nothing else: no frame, no text, no
+other people.
+"""
+JOBS["ui-team-julian"] = dict(
+    out="assets/raw/ui-team-julian.png",
+    refs=["assets/raw/start-friends.png", "work/photos/julian-4.jpg", "work/photos/ollie-3.jpg",
+          "work/photos/ollie-julian-1.jpg", "assets/raw/char-dirk.png"],
+    brief=TEAM_PORTRAIT.format(
+        who=("JULIAN (4, very blond straight fringe, olive-green jacket) and his little brother "
+             "OLLIE (two and a half, the smaller one, blue jacket) side by side, and Dirk the "
+             "French bulldog's head in front of them, between them"),
+        note=("(In the photo of the two boys in striped pyjamas Ollie is on the left, Julian on "
+              "the right. The last image is Dirk.)")))
+JOBS["ui-team-guest"] = dict(
+    out="assets/raw/ui-team-guest.png",
+    refs=["assets/raw/start-friends.png", "work/photos/kind-foto-4.jpg", "work/photos/kind-foto-3.jpg",
+          "work/photos/kind-foto-2.jpg", "work/photos/kind-foto-1.jpg"],
+    brief=TEAM_PORTRAIT.format(
+        who=("JAMES (7, dark brown wavy hair, grey-blue quilted jacket) and BOAZ (4, light brown "
+             "tousled hair, blue sweatshirt) side by side, James a little taller"),
+        note="(The first two photos are James, the last two Boaz.)"))
