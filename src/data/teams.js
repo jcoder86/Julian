@@ -21,11 +21,13 @@ export const TEAMS = [
     // `dx`, `dy`: where the buddy's feet are, in design px from the
     // bottom-left corner of the angler's seat. Since December 2026 the
     // buddy is Ollie, Julian's little brother, standing beside him...
-    buddy: { who: 'olliebuddy', height: 208, dx: -70, dy: 6 },
-    // ...and Dirk is always there too, sitting on the angler's other side,
-    // looking at the water (clear of the rod as it swings back). A map or
-    // boat may put them elsewhere: `crew` in maps.js / boats.js.
-    dog: { who: 'dirk', height: 126, dx: 200, dy: 10 },
+    buddy: { who: 'olliebuddy', height: 226, dx: -70, dy: 6 },
+    // ...and Dirk is always there too: between the two brothers, a little
+    // in front of them -- away from the water's edge, and clear of the rod
+    // and the rig hanging from it (December 2026; he sat on the angler's
+    // right before, too near the edge of the jetty). A map or boat may put
+    // them elsewhere: `crew` in maps.js / boats.js.
+    dog: { who: 'dirk', height: 126, dx: -24, dy: 40 },
     // How tall they REALLY are, in cm (standing; the dog sitting): at the
     // weighing station of the big ocean they stand beside the catch at
     // their true size, so a shark towers over them (TrophyScene). Ollie's
@@ -39,14 +41,10 @@ export const TEAMS = [
       ollie: {
         face: 'ollie',
         look: 'julian-ollie',
-        // Each boy as big as in the other line-up: his face and boots
-        // measured on both pictures (December 2026), a touch towards how
-        // tall they really are -- only who sits and who stands changes.
-        angler: { who: 'ollierod', height: 192 },
-        buddy: { who: 'julianbuddy', height: 285, dx: -90, dy: 6 },
-        // (Ollie is smaller: his rod's tip, and the rig hanging from it, are
-        // nearer -- Dirk sits a little closer, clear of it.)
-        dog: { who: 'dirk', height: 126, dx: 156, dy: 12 },
+        // (Sizes: see the James & Boaz team below -- from how tall the boys
+        // really are, Julian 105 cm and Ollie about 92.)
+        angler: { who: 'ollierod', height: 196 },
+        buddy: { who: 'julianbuddy', height: 281, dx: -90, dy: 6 },
         trophy: [{ who: 'ollie', cm: 92 }, { who: 'julian', cm: 105 }, { who: 'dirk', cm: 40 }],
       },
     },
@@ -58,7 +56,7 @@ export const TEAMS = [
     label: 'James & Boaz',
     collectionTitle: 'Vangst van James & Boaz',
     angler: { who: 'james', height: 262 },
-    buddy: { who: 'boaz', height: 196, dx: -68, dy: 6 },
+    buddy: { who: 'boaz', height: 236, dx: -68, dy: 6 },
     trophy: [{ who: 'james', cm: 120 }, { who: 'boaz', cm: 104 }],
     // Either boy can hold the rod (December 2026): a button in the game
     // swaps them (SaveSystem remembers who, `angler`). They share one catch
@@ -73,12 +71,13 @@ export const TEAMS = [
       boaz: {
         face: 'boaz',
         look: 'guest-boaz',
-        // Each boy as big as when James fishes: his face and boots measured
-        // on both pictures (December 2026), a touch towards how tall they
-        // really are -- Boaz does not grow when he gets the rod, and James
-        // stays the bigger one.
-        angler: { who: 'boazrod', height: 195 },
-        buddy: { who: 'jamesbuddy', height: 330, dx: -100, dy: 6 },
+        // The sizes of all the boys (December 2026) follow from how tall
+        // they really are -- James 120 cm, Boaz 105 -- so each keeps his size
+        // in both line-ups: standing, his head is at his height; sitting on
+        // his low tackle box, at about 0.77 of it. (`height` is the figure's
+        // own measure: scripts/make_characters.py's bodyHeight.)
+        angler: { who: 'boazrod', height: 225 },
+        buddy: { who: 'jamesbuddy', height: 290, dx: -100, dy: 6 },
         // At the weighing station the one who caught it stands by the fish.
         trophy: [{ who: 'boaz', cm: 104 }, { who: 'james', cm: 120 }],
       },

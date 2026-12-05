@@ -353,8 +353,9 @@ const MAP_DEFS = [
     // On the flat snow, between the igloo and the edge of the ice; the fire
     // burns at their left.
     seat: { x: 270, y: 580 },
-    // (The boy standing beside the angler a step further from the fire.)
-    crew: { buddy: { dx: -48, dy: 8 } },
+    // (The boy standing beside the angler a step further from the fire, and
+    // Dirk a little more in front: there is little room between them here.)
+    crew: { buddy: { dx: -48, dy: 8 }, dog: { dx: -20, dy: 58 } },
     landing: { x: 770, y: 640 },
     // The igloo and the ice: its flat top and the cliff with its icicles.
     dry: [

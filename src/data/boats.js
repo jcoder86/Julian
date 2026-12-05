@@ -37,13 +37,17 @@ export const BOATS = [
     ] },
   // (Its bulwark is higher than the sport-fishing boat's: the children sit
   // further forward on the deck, not against the wall: `seat`, as in maps.js.)
+  // (`crew`: Dirk a little less far forward than on land -- the deck ends at
+  // the bottom of the screen.)
   { id: 'vissersboot',  nlName: 'Vissersboot',  painting: 'backdrop-ocean-vissersboot', seat: { x: 290, y: 705 },
+    crew: { dog: { dx: -24, dy: 28 } },
     props: [
       { name: 'net', kind: 'deck', x: 650, y: 700, height: 110 },
       { name: 'crates', kind: 'deck', x: 850, y: 690, height: 165 },
       { name: 'gulls', kind: 'gulls', frames: ['gull-up', 'gull-down'], height: 46 },
     ] },
   { id: 'piratenschip', nlName: 'Piratenschip', painting: 'backdrop-ocean-piratenschip', seat: { x: 290, y: 705 },
+    crew: { dog: { dx: -24, dy: 28 } },
     props: [
       { name: 'chest', kind: 'deck', x: 800, y: 700, height: 130, glints: true },
       { name: 'cannon', kind: 'deck', x: 1010, y: 665, height: 150 },

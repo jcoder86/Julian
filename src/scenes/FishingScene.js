@@ -422,6 +422,9 @@ export class FishingScene extends Phaser.Scene {
     this._skyMaskReady = false;
     this._skyMaskProbe = null;
     this._jumping = null;          // a fish in the air during the fight
+    // (Left mid-swap -- to the map, say -- the fade's end never came: the
+    // swap button must not stay locked.)
+    this._swapping = false;
     this._sceneListeners = [];
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       for (const [event, fn] of this._sceneListeners) this.events.off(event, fn);

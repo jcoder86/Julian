@@ -932,8 +932,12 @@ BOAZ_PHOTOS = ["work/photos/kind-foto-1.jpg", "work/photos/kind-foto-2.jpg"]
 BOAZ_POSES = {
     "watch": "He stands bent forward a little, hands on his knees, and peers "
              "curiously at something low down to the right, smiling.",
-    "look": "He stands upright, hands behind his back, rocking on his heels, and "
-            "looks at the viewer with a broad, happy grin.",
+    # (Until December 2026 he was "rocking on his heels": the boys stood
+    # with their toes in the air -- they stand flat now.)
+    "look": "He stands upright and still, hands behind his back, BOTH FEET FLAT ON "
+            "THE GROUND: the whole sole of each boot rests on the floor, heel and "
+            "toe down (he is not rocking, not on his heels or his toes). He looks "
+            "at the viewer with a broad, happy grin.",
     "point": "He points excitedly with an outstretched arm at something to the "
              "right, eyes wide, mouth open, the other hand on his cheek.",
     "cheer": "He jumps for joy: both arms thrown up in the air, both feet off the "
