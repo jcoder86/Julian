@@ -1918,3 +1918,52 @@ JOBS["ui-team-guest"] = dict(
         who=("JAMES (7, dark brown wavy hair, grey-blue quilted jacket) and BOAZ (4, light brown "
              "tousled hair, blue sweatshirt) side by side, James a little taller"),
         note="(The first two photos are James, the last two Boaz.)"))
+
+# ---------------------------------------------------------------------------
+# The title screen, second try (December 2026). Painting the four boys anew
+# from their photos made faces that looked like photographs, out of the
+# game's style -- and the user found James and Boaz perfect as they were.
+# So: the three-friends painting stays, Julian gets the face of his game
+# figure, and Ollie is added in the same style. The first reference is that
+# painting (`git show 2952b12:assets/raw/start-friends.png`), kept in the
+# git-ignored work/ folder. James, Boaz, Dirk and the background are then
+# copied back from it pixel for pixel, so only Julian and Ollie are new.
+# ---------------------------------------------------------------------------
+START_SCREEN_ADD_OLLIE = """\
+Edit the title screen of the children's fishing game "Julian's
+Visavontuur" (the FIRST reference image). It is finished and loved: keep
+it as it is -- the same painting style, the same light, the same forest
+stream and waterfall, the same wooden title sign "Julian's Visavontuur"
+in the upper right, and above all the same JAMES (the tallest boy, at the
+left, dark brown curly hair, grey-blue quilted jacket), the same BOAZ (at
+the right of the group, waving, blue sweatshirt) and the same DIRK (the
+brindle French bulldog sitting in front). Do not repaint their faces.
+
+Only two things change:
+
+1. JULIAN, the blond boy in the middle with the fishing rod and the
+   binoculars, gets the face and hair of Julian as he is painted in the
+   game (reference images 2 and 3): his face shape, eyes, nose, smile,
+   his straight very blond fringe. Painted exactly in the style of the
+   first image -- a warm storybook painting, NOT a photograph. He keeps
+   his clothes, the rod and the binoculars, and still laughs at the viewer.
+
+2. Add OLLIE, Julian's little brother (two and a half), as he is painted in
+   the game (reference images 4 and 5): blond, a navy-blue hooded jacket
+   with a round leaf patch, navy cargo shorts, cream socks, brown boots.
+   He stands right in front of Julian, a little to the left of Dirk,
+   laughing at the viewer; Julian's free hand rests on Ollie's shoulder.
+   Ollie is clearly the smallest of the boys (Ollie 92 cm, Julian and
+   Boaz 105 cm, James 120 cm): the top of his head reaches about Julian's
+   chest. Same painting style as the others.
+
+Everything else stays where it is. The lower right quarter stays just the
+stream (buttons go there). No other people, no other text. Same size and
+framing as the first image, 4:3 landscape.
+"""
+JOBS["start"] = dict(
+    out="assets/raw/start-friends.png",
+    refs=["work/title-v2/start-old.png",
+          "assets/raw/char-julian-ready.png", "assets/raw/char-julianbuddy-look.png",
+          "assets/raw/char-olliebuddy-look.png", "assets/raw/char-ollierod-ready.png"],
+    brief=START_SCREEN_ADD_OLLIE)
