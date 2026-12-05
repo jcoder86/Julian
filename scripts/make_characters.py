@@ -453,13 +453,39 @@ def make_badges(meta):
 # of the one who has it: his head (figure, pose, share of its height that is
 # head) in the round game button (assets/clean/icon-float.png), inside its
 # inner silver ring.
+# The faces on the button that swaps who holds the rod: the boy you swap TO
+# (FishingScene). Cut from the big original picture (assets/raw/), so the
+# face stays sharp: `centre` and `head` are the middle of his head and its
+# height (hair to chin), in that picture's px; the head fills HEAD_FILL of
+# the round window, in the middle.
 FACES = {
-    "james": ("james", "ready", 0.31, 1.0),
-    "boaz": ("boazrod", "ready", 0.30, 0.92),
-    "julian": ("julian", "ready", 0.31, 0.95),
-    "ollie": ("ollierod", "ready", 0.30, 0.95),
+    "james": dict(raw="char-james-ready", centre=(522, 272), head=232),
+    "boaz": dict(raw="char-boazrod-ready", centre=(360, 252), head=252),
+    "julian": dict(raw="char-julian-ready", centre=(335, 320), head=186),
+    "ollie": dict(raw="char-ollierod-ready", centre=(440, 255), head=210),
 }
+HEAD_FILL = 0.86
+FACE_SKY = (150, 205, 240)
 FACE_BUTTON_PX = 330       # the game shows it 110 px across: three times that
+
+
+def face_window(face, side):
+    """The boy's head, `side` px square, against the summer sky."""
+    spec = FACES[face]
+    rgba = load_keyed(RAW / f"{spec['raw']}.png")
+    img = Image.fromarray(rgba, "RGBA")
+    half = spec["head"] / HEAD_FILL / 2
+    cx, cy = spec["centre"]
+    head = img.crop((round(cx - half), round(cy - half), round(cx + half), round(cy + half)))
+    head = head.convert("RGBa").resize((side, side), Image.LANCZOS).convert("RGBA")
+    # (No green left from the green screen in the hair: green never above
+    # the middle of red and blue by much -- skin, hair and sky keep theirs.)
+    px = np.asarray(head).astype(np.int16).copy()
+    px[..., 1] = np.minimum(px[..., 1], (px[..., 0] + px[..., 2]) // 2 + 30)
+    head = Image.fromarray(px.astype(np.uint8), "RGBA")
+    picture = Image.new("RGBA", (side, side), FACE_SKY + (255,))
+    picture.alpha_composite(head)
+    return picture
 
 
 def make_angler_faces(meta):
@@ -467,8 +493,8 @@ def make_angler_faces(meta):
     if not base_path.exists():
         print("[skip] angler faces: assets/clean/icon-float.png not found")
         return
-    for face, (who, pose, share, size) in FACES.items():
-        if who not in meta or pose not in meta[who].get("poses", {}):
+    for face, spec in FACES.items():
+        if not (RAW / f"{spec['raw']}.png").exists():
             continue
         base = Image.open(base_path).convert("RGBA")
         w, h = base.size
@@ -484,18 +510,12 @@ def make_angler_faces(meta):
                 break
         radius = r - 3
         side = radius * 2
-        fill = together([(figure_picture(meta, who, pose), share, 0.5, 0.56, size)])
-        inside = fill(side)
-        # (No green left from the green screen in the hair: green never above
-        # the middle of red and blue by much -- skin, hair and sky keep theirs.)
-        px = np.asarray(inside).astype(np.int16).copy()
-        px[..., 1] = np.minimum(px[..., 1], (px[..., 0] + px[..., 2]) // 2 + 30)
-        inside = Image.fromarray(px.astype(np.uint8), "RGBA")
+        inside = face_window(face, side)
         ss = 4
         disc = Image.new("L", (side * ss, side * ss), 0)
         ImageDraw.Draw(disc).ellipse([0, 0, side * ss - 1, side * ss - 1], fill=255)
         disc = disc.resize((side, side), Image.LANCZOS)
-        inside.putalpha(Image.fromarray(np.minimum(np.asarray(inside.getchannel("A")), np.asarray(disc))))
+        inside.putalpha(disc)
         base.alpha_composite(inside, (cx - radius, cy - radius))
         base = base.resize((FACE_BUTTON_PX, round(FACE_BUTTON_PX * h / w)), Image.LANCZOS)
         out = CLEAN / f"angler_{face}.png"

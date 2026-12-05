@@ -39,11 +39,14 @@ export const TEAMS = [
       ollie: {
         face: 'ollie',
         look: 'julian-ollie',
-        angler: { who: 'ollierod', height: 204 },
-        buddy: { who: 'julianbuddy', height: 258, dx: -74, dy: 6 },
+        // Each boy as big as in the other line-up: his face and boots
+        // measured on both pictures (December 2026), a touch towards how
+        // tall they really are -- only who sits and who stands changes.
+        angler: { who: 'ollierod', height: 192 },
+        buddy: { who: 'julianbuddy', height: 285, dx: -90, dy: 6 },
         // (Ollie is smaller: his rod's tip, and the rig hanging from it, are
         // nearer -- Dirk sits a little closer, clear of it.)
-        dog: { who: 'dirk', height: 126, dx: 168, dy: 12 },
+        dog: { who: 'dirk', height: 126, dx: 156, dy: 12 },
         trophy: [{ who: 'ollie', cm: 92 }, { who: 'julian', cm: 105 }, { who: 'dirk', cm: 40 }],
       },
     },
@@ -63,14 +66,19 @@ export const TEAMS = [
     // changes then; the first is the team as written above. The figures of
     // Boaz with a rod ('boazrod') and of James standing beside him
     // ('jamesbuddy') are their own sets of pictures (characters.json);
-    // `look` is the catch-screen painting, `face` the picture on the button.
+    // `look` is the catch-screen painting, `face` his picture on the swap
+    // button (shown while the other one fishes: tap, and he takes the rod).
     lineups: {
       james: { face: 'james' },
       boaz: {
         face: 'boaz',
         look: 'guest-boaz',
-        angler: { who: 'boazrod', height: 232 },
-        buddy: { who: 'jamesbuddy', height: 272, dx: -86, dy: 6 },
+        // Each boy as big as when James fishes: his face and boots measured
+        // on both pictures (December 2026), a touch towards how tall they
+        // really are -- Boaz does not grow when he gets the rod, and James
+        // stays the bigger one.
+        angler: { who: 'boazrod', height: 195 },
+        buddy: { who: 'jamesbuddy', height: 330, dx: -100, dy: 6 },
         // At the weighing station the one who caught it stands by the fish.
         trophy: [{ who: 'boaz', cm: 104 }, { who: 'james', cm: 120 }],
       },

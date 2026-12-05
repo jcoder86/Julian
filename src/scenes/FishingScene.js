@@ -1170,6 +1170,15 @@ export class FishingScene extends Phaser.Scene {
     this._refreshHud();
   }
 
+  /** The face on the swap button: the boy who would take the rod next. */
+  _swapFaceKey() {
+    const team = getTeam(SaveSystem.getProfile());
+    const ids = lineupIds(team);
+    const now = SaveSystem.currentTeam().lineup;
+    const next = lineupOf(team, ids[(ids.indexOf(now) + 1) % ids.length]);
+    return `angler-${next.face}`;
+  }
+
   /** Where the angler sits: the map's seat, or the boat's own (data/boats.js). */
   _seat() {
     const boat = this.map.boats ? getBoat(SaveSystem.getSelectedBoat()) : null;
@@ -1340,11 +1349,11 @@ export class FishingScene extends Phaser.Scene {
       slot:  3,
       onTap: () => this._leaveToMapSelect(),
     });
-    // James & Boaz: whoever holds the rod, his face -- tap and the other
-    // takes it.
+    // James & Boaz, Julian & Ollie: the face of the boy who is NOT fishing
+    // -- tap, and he takes the rod.
     const team = getTeam(SaveSystem.getProfile());
     if (lineupIds(team).length > 1) {
-      const face = `angler-${SaveSystem.currentTeam().face}`;
+      const face = this._swapFaceKey();
       this.hudIcons.angler = this._buildHudIcon({
         key:   this.textures.exists(face) ? face : TEX.ICON_FISH,
         slot:  4,
@@ -1455,9 +1464,9 @@ export class FishingScene extends Phaser.Scene {
     if (!this.hudIcons) return;
     const INNER_RATIO = 0.65;
 
-    // --- Who holds the rod (James & Boaz): his face is the button ---
+    // --- Who takes the rod if you tap: his face is the button ---
     if (this.hudIcons.angler) {
-      const face = `angler-${SaveSystem.currentTeam().face}`;
+      const face = this._swapFaceKey();
       if (this.textures.exists(face)) {
         const bg = this.hudIcons.angler.container.list[0];
         bg.setTexture(face).setDisplaySize(this.hudIcons.angler.sizePx, this.hudIcons.angler.sizePx);
