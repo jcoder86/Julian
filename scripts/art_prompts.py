@@ -1967,3 +1967,91 @@ JOBS["start"] = dict(
           "assets/raw/char-julian-ready.png", "assets/raw/char-julianbuddy-look.png",
           "assets/raw/char-olliebuddy-look.png", "assets/raw/char-ollierod-ready.png"],
     brief=START_SCREEN_ADD_OLLIE)
+
+# (Third try, 6 December 2026: Ollie is 90 cm to Julian's 105 -- he came out
+# far too small -- and Julian did not look enough like himself. His photos
+# now come along, for his features only: the style stays the painting's.
+# The shipped picture is put together from the original and two runs of this
+# brief, all three pixel-aligned: Julian's body and Ollie from one run (Ollie
+# about 0.85 of Julian's height), Julian's head from another (most like
+# him), everything else -- James, Boaz, Dirk, the place, the sign -- from the
+# original, with feathered masks.)
+START_SCREEN_JULIAN_OLLIE = """\
+Edit the title screen of the children's fishing game "Julian's
+Visavontuur" (the FIRST reference image). It is finished and loved: keep
+it as it is -- the same painting style, the same light, the same forest
+stream and waterfall, the same wooden title sign "Julian's Visavontuur"
+in the upper right, and above all the same JAMES (the tallest boy, at the
+left, dark brown curly hair, grey-blue quilted jacket), the same BOAZ (at
+the right of the group, waving, blue sweatshirt) and the same DIRK (the
+brindle French bulldog sitting in front). Do not repaint them.
+
+Only two things change:
+
+1. JULIAN, the blond boy in the middle with the fishing rod and the
+   binoculars, must look like the real Julian (4). Reference image 2 is a
+   photo of him; in image 3 he is the taller boy on the RIGHT; image 4 is
+   how he is painted in the game. Take his FEATURES from them: a slim, oval
+   face with a pointed chin (not round, not chubby), light blue-grey eyes
+   of normal size (not big cartoon eyes) that stay open when he laughs,
+   fair eyebrows, a small straight nose, thin lips and a wide happy grin,
+   straight white-blond hair with a fringe over the forehead. But paint him
+   EXACTLY in the style of the first image, just as James and Boaz are
+   painted there -- a warm storybook painting, NOT a photograph. He keeps
+   his clothes, the rod and the binoculars, and laughs at the viewer.
+
+2. Add OLLIE, Julian's little brother (two and a half), as he is painted in
+   the game (reference image 5; in image 3 he is the small boy on the
+   LEFT): blond, a navy-blue hooded jacket with a round leaf patch, navy
+   cargo shorts, cream socks, brown boots. He stands right in front of
+   Julian, a little to the left of Dirk, laughing at the viewer; Julian's
+   free hand rests on Ollie's shoulder. Ollie is 90 cm tall and Julian
+   105 cm: Ollie is only a little smaller than Julian -- standing in front
+   of him, the top of Ollie's head comes up to about Julian's mouth. Same
+   painting style as the others.
+
+Everything else stays where it is. The lower right quarter stays just the
+stream (buttons go there). No other people, no other text. Same size and
+framing as the first image, 4:3 landscape.
+"""
+JOBS["start"] = dict(
+    out="assets/raw/start-friends.png",
+    refs=["work/title-v2/start-old.png",
+          "work/photos/julian-4.jpg", "work/photos/ollie-julian-1.jpg",
+          "assets/raw/char-julian-ready.png", "assets/raw/char-olliebuddy-look.png"],
+    brief=START_SCREEN_JULIAN_OLLIE)
+
+# The round pictures on the teams' START buttons, again (6 December 2026):
+# painted from the title screen itself, in its style -- the photo-based ones
+# looked like photographs.
+TEAM_PORTRAIT_PAINTED = """\
+The round portrait on a team's START button in the children's fishing game
+"Julian's Visavontuur": {who}, heads close together, all laughing at the
+viewer -- head and shoulders, against a plain, pale summer sky.
+
+The FIRST reference image is the game's title screen: paint them exactly
+as they are there -- the same faces, hair and clothes, in the same warm
+storybook-painting style (a painting, NOT a photograph). {note}
+
+Square image. The heads fill the middle of it, close to the camera; the
+shoulders run off the bottom edge. Nothing else: no frame, no text, no
+other people.
+"""
+JOBS["ui-team-julian"] = dict(
+    out="assets/raw/ui-team-julian.png",
+    refs=["assets/raw/start-friends.png", "assets/raw/char-julian-ready.png",
+          "assets/raw/char-olliebuddy-look.png", "assets/raw/char-dirk.png"],
+    brief=TEAM_PORTRAIT_PAINTED.format(
+        who=("JULIAN (4, the blond boy with the fishing rod, olive-green jacket) and his little "
+             "brother OLLIE (two and a half, a little smaller, navy-blue hooded jacket) side by "
+             "side, and Dirk the French bulldog's head in front of them, between them"),
+        note="(The next images show Julian, Ollie and Dirk as they are painted in the game.)"))
+JOBS["ui-team-guest"] = dict(
+    out="assets/raw/ui-team-guest.png",
+    refs=["assets/raw/start-friends.png", "assets/raw/char-james-ready.png",
+          "assets/raw/char-boaz-look.png"],
+    brief=TEAM_PORTRAIT_PAINTED.format(
+        who=("JAMES (7, the tallest boy, dark brown curly hair, grey-blue quilted jacket) and "
+             "BOAZ (4, light brown tousled hair, blue sweatshirt, the boy who waves) side by "
+             "side, James a little taller"),
+        note="(The next images show James and Boaz as they are painted in the game.)"))
